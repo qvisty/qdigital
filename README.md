@@ -1,24 +1,22 @@
 # Q Digital
 
-## Start her: Q Digital Engineering v2
+## Start her: QDEP og QDES
 
-**[Åbn Engineering Gateway](docs/engineering-standard/v2/START_HERE.md)**
-
-Én fælles indgang til nye projekter, eksisterende projekter, appudvikling, AI Project Starter, genstart og kvalitetsreview.
+**[Åbn din Q Digital Engineering Profile (QDEP)](docs/qdep/START_HERE.md)**
 
 Kopiér denne prompt til Codex, Claude Code eller en anden udviklingsagent:
 
 ```text
-Jeg vil anvende Q Digital Engineering Standard v2.
+Jeg vil anvende QDEP.
 
-Læs https://github.com/qvisty/qdigital/blob/main/docs/engineering-standard/v2/START_HERE.md
+Læs https://github.com/qvisty/qdigital/blob/main/docs/qdep/START_HERE.md
 
 Hjælp mig i gang.
 ```
 
-Agenten undersøger konteksten og vælger den relevante arbejdsproces. Ved behov bruger den valgkort og trinkort. Agenten skal have læseadgang til standarden.
+QDEP kvalificerer den offentlige QDES med Q Digitals egne værktøjer og præferencer. Andre udviklere kan bruge [den selvstændige offentlige QDES](https://github.com/qvisty/qdes) uden private afhængigheder.
 
-[Den fælles standard](docs/engineering-standard/v2/README.md) · [AI Project Starter](https://github.com/qvisty/ai-project-starter)
+[QDEP-profil](docs/qdep/README.md) · [Offentlig QDES Gateway](https://github.com/qvisty/qdes/blob/main/START_HERE.md) · [AI Project Starter](https://github.com/qvisty/ai-project-starter) (privat)
 
 Firmaets hjemmeside på https://qdigital.dk/ med engelsk version på /en/.
 
