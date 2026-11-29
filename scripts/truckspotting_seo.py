@@ -60,6 +60,60 @@ PRODUCTS = {
         ),
         "query": re.compile(r"pocket.?ssh|ssh|linux server|android terminal", re.I),
     },
+    "nemregner": {
+        "name": "Nem Beregner", "languages": ("da",),
+        "facts": """Gratis danske beregnere til løn, skat, lån og hverdag. Ingen konto.
+Beregningerne sker i brugerens browser. Timelønsberegneren findes på produktsitet.
+Brug tydeligt fiktive tal, vis antagelser og forklar forskellen på før og efter skat.
+Undlad aktuelle satser og personlige økonomiske anbefalinger.
+Kilder: https://www.nemregner.dk/ og https://www.nemregner.dk/timeloenberegner""",
+        "categories": (
+            ("Løn i praksis", "Omregn månedsløn til timeløn med et gennemsigtigt regneeksempel."),
+            ("Hverdagsregning", "Procent, rabatter og andre enkle eksempler fra hverdagen."),
+            ("Lån og budget", "Forklar begreber eller vis et fiktivt regneeksempel uden rådgivning."),
+        ),
+        "query": re.compile(r"nem ?beregner|timeløn|månedsløn|beregn|procent|ydelse", re.I),
+    },
+    "crowns": {
+        "name": "Crowns", "languages": ("da", "en"),
+        "facts": """Crowns er et Android-logikspil. Placer én krone pr. række, kolonne og farveområde.
+Kroner må ikke røre hinanden, heller ikke diagonalt. Spillet virker offline og har en daglig bane.
+Kilde: https://qdigital.dk/crowns/da/""",
+        "categories": (
+            ("Kom i gang", "Løs dit første Crowns-puslespil med en enkel udelukkelsesstrategi."),
+            ("Løsningsstrategi", "Brug rækker, kolonner og farveområder til at udelukke felter."),
+            ("Spilguide", "Forklar en almindelig begynderfejl eller en vane til den daglige bane."),
+        ),
+        "query": re.compile(r"crowns|kronespil|logikspil|logic puzzle|queens puzzle", re.I),
+    },
+    "censorfordeling": {
+        "name": "Censorfordeling", "languages": ("da",),
+        "facts": """Censorfordeling hjælper danske skoler med at fordele censorer til mundtlige prøver.
+Systemet bruges til planlægning i et samarbejde mellem skoler. TOPAS bruges fortsat til
+tilmelding, udtræk og beskikkede censorer ifølge produktsitet. Beskriv arbejdsgange og
+praktisk forberedelse, uden at opfinde funktioner, regler, krav eller frister.
+Kilde: https://censorfordeling.dk/""",
+        "categories": (
+            ("Planlægning", "Gennemgå, hvilke oplysninger skoler kan samle før censorfordelingen."),
+            ("Samarbejde", "Forklar, hvordan skoler kan koordinere datoer og kontaktpersoner."),
+            ("Spørgsmål og svar", "Forklar forskellen på praktisk planlægning og TOPAS uden at antage nye regler."),
+        ),
+        "query": re.compile(r"censor|mundtlig|prøveplan|topas", re.I),
+    },
+    "ordstriben": {
+        "name": "Ordstriben", "languages": ("da",),
+        "facts": """Ordstriben er under lukket test på Android. Brug produktsitets testvejledning
+som kilde til adgang. Appen indsætter dansk diktering ved markøren via en boble ved
+tekstfeltet. Talen omsættes lokalt på telefonen. Undlad at påstå en offentlig lancering,
+understøttelse af iOS eller anden funktionalitet end det beskrevne.
+Kilder: https://qdigital.dk/ordstriben/ og https://qdigital.dk/ordstriben/test/""",
+        "categories": (
+            ("Kom i gang", "Sådan kan du prøve dansk diktering via Ordstribens lukkede Android-test."),
+            ("Diktering i praksis", "Vis et eksempel på at diktere og korrekturlæse en kort tekst."),
+            ("Privatliv", "Forklar hvad lokal behandling af tale betyder uden brede påstande om appdata."),
+        ),
+        "query": re.compile(r"ordstriben|dikter|tale til tekst|dansk tale|speech to text", re.I),
+    },
 }
 COUNTRY_LANGUAGE = {
     "dnk": "da", "usa": "en", "gbr": "en", "irl": "en", "can": "en", "aus": "en", "nzl": "en",

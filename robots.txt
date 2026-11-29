@@ -8,3 +8,7 @@ Disallow: /ordstriben/log/
 Sitemap: https://qdigital.dk/sitemap.xml
 Sitemap: https://qdigital.dk/blog/truckspotting/sitemap.xml
 Sitemap: https://qdigital.dk/blog/pocketssh/sitemap.xml
+Sitemap: https://qdigital.dk/blog/nemregner/sitemap.xml
+Sitemap: https://qdigital.dk/blog/crowns/sitemap.xml
+Sitemap: https://qdigital.dk/blog/censorfordeling/sitemap.xml
+Sitemap: https://qdigital.dk/blog/ordstriben/sitemap.xml

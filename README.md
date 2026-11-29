@@ -85,13 +85,17 @@ Trinkort er kortbunken til vejledninger trin for trin. Hver session har sit eget
 
 Bloggen ligger på `/blog/` og `/blog/en/`. Truckspotting udgives på dansk og
 engelsk. Pocket SSH udgives på dansk, engelsk, tysk, fransk, spansk og
-brasiliansk portugisisk. De tidligere Truckspotting-adresser viderestiller.
+brasiliansk portugisisk. Crowns udgives på dansk og engelsk. Nem Beregner,
+Censorfordeling og Ordstriben udgives på dansk. De tidligere
+Truckspotting-adresser viderestiller.
 
 ### Redigér en artikel
 
 1. Åbn [Truckspotting-redaktionen](https://qdigital.dk/blog/truckspotting/redaktion/)
    eller [Pocket SSH-redaktionen](https://qdigital.dk/blog/pocketssh/redaktion/).
-   Log ind med samme adgangskode som til Truckspottings katalogforslag.
+   Du kan også åbne `/blog/<produkt>/redaktion/` med `nemregner`, `crowns`,
+   `censorfordeling` eller `ordstriben` som produkt. Log ind med samme
+   adgangskode som til Truckspottings katalogforslag.
 2. Vælg artiklen og dens sprog i oversigten, eller tryk **Ny artikel**.
    Brug samme URL-navn på tværs af sprogversioner. Skriv brødteksten som
    almindelig tekst med en tom linje mellem afsnit.
@@ -114,9 +118,8 @@ separat database.
   og Claude og afleverer artikler gennem [bloggens API](blog/automation/index.php).
 
 De faktiske artikler ligger på Simply uden for `public_html` i
-`truckspotting-data/blog/articles.json` og
-`truckspotting-data/pocketssh-blog/articles.json`. Tag backup af begge filer
-på Simply. En kopi af repoet indeholder selve CMS-koden.
+`truckspotting-data/blog/articles.json` for Truckspotting og i `truckspotting-data/<produkt>-blog/articles.json`
+for de øvrige produkter. Tag backup af filerne på Simply. En kopi af repoet indeholder selve CMS-koden.
 
 ### Automatisk udgivelse
 
