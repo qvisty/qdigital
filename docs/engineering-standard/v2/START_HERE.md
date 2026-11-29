@@ -1,3 +1,9 @@
+# Historisk Gateway
+
+Den aktuelle offentlige standard findes nu i [QDES](https://github.com/qvisty/qdes/blob/main/START_HERE.md). Q Digitals personlige profil findes i [QDEP](../../qdep/START_HERE.md). Brug QDES som standard for eksterne brugere, QDEP kun ved eksplicit valg af profilen. Tidligere versionslåste projekter fortsætter på deres godkendte revision.
+
+## Tidligere Gateway (historisk reference)
+
 # Q Digital Engineering Gateway
 Version 1.0. Én indgang til Engineering Standard v2. Ejer har godkendt gatewayen som fælles reference. Ingen automatisk adoption eller udvidelse af mandat i eksisterende projekter.
 
