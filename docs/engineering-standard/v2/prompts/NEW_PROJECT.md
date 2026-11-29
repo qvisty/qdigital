@@ -1,0 +1,2 @@
+# Nyt projekt
+Kvalificér idé, problem, målgruppe, brugerrejser, MVP, ikke-mål, succes, risiko og rammer. Vurder starter og teknologistak proportionalt; afklar kun væsentlige spørgsmål. Kontrollér repo og ejerens mandat. Hjælp med oprettelse/kloning når nødvendigt. Efter retningsgodkendelse: projektprofil, PRD, arkitektur, plan, invarianter, tests, Living Brain og agentinstrukser efter ADOPTION. Ingen produktkode før nødvendige planlægningsvalg er afklaret.
