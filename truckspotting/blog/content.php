@@ -41,7 +41,18 @@ function blog_published(array $articles, string $lang, string $slug): ?array {
     return $articles[$slug][$lang]['published'] ?? null;
 }
 
-function blog_save(string $lang, string $slug, array $draft, string $action, string $revision): bool {
+function blog_draft_valid(array $draft): bool {
+    foreach (['title' => 240, 'description' => 640, 'body' => 50000] as $field => $max) {
+        $value = $draft[$field] ?? null;
+        if (!is_string($value) || trim($value) === '' || strlen($value) > $max || !preg_match('//u', $value)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/** Apply a change under the same lock for editors and scheduled writers. */
+function blog_update(callable $change): bool {
     $dir = blog_directory();
     $lock = fopen($dir . '/articles.lock', 'c');
     if ($lock === false) {
@@ -53,22 +64,10 @@ function blog_save(string $lang, string $slug, array $draft, string $action, str
         if (!flock($lock, LOCK_EX)) {
             throw new RuntimeException('Could not lock articles.');
         }
-        $articles = blog_read();
-        $entry = $articles[$slug][$lang] ?? [];
-        if (($entry['revision'] ?? '') !== $revision) {
+        $articles = $change(blog_read());
+        if ($articles === null) {
             return false;
         }
-        $entry['revision'] = bin2hex(random_bytes(16));
-        if ($action === 'unpublish') {
-            unset($entry['published']);
-        } else {
-            $entry['draft'] = $draft;
-            if ($action === 'publish') {
-                $entry['published'] = $draft + ['updated' => gmdate('Y-m-d')];
-            }
-        }
-        $articles[$slug][$lang] = $entry;
-
         $encoded = json_encode($articles, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         $temporary = tempnam($dir, 'articles-');
         if ($temporary === false || file_put_contents($temporary, $encoded) !== strlen($encoded)
@@ -83,4 +82,29 @@ function blog_save(string $lang, string $slug, array $draft, string $action, str
         }
         fclose($lock);
     }
+}
+
+function blog_save(string $lang, string $slug, array $draft, string $action, string $revision): bool {
+    return blog_update(function (array $articles) use ($lang, $slug, $draft, $action, $revision): ?array {
+        $entry = $articles[$slug][$lang] ?? [];
+        if (($entry['revision'] ?? '') !== $revision
+            || ($action === 'unpublish' && !isset($entry['published']))
+            || ($action === 'reject' && (!isset($entry['draft']) || isset($entry['published'])))) {
+            return null;
+        }
+        $entry['revision'] = bin2hex(random_bytes(16));
+        if ($action === 'unpublish') {
+            unset($entry['published']);
+        } elseif ($action === 'reject') {
+            $entry['rejected'] = true;
+        } else {
+            unset($entry['rejected']);
+            $entry['draft'] = $draft;
+            if ($action === 'publish') {
+                $entry['published'] = $draft + ['updated' => gmdate('Y-m-d')];
+            }
+        }
+        $articles[$slug][$lang] = $entry;
+        return $articles;
+    });
 }

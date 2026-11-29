@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION = [];
         session_destroy();
         editor_redirect();
-    } elseif (in_array($action, ['draft', 'publish', 'unpublish', 'preview'], true)) {
+    } elseif (in_array($action, ['draft', 'publish', 'unpublish', 'reject', 'preview'], true)) {
         $slug = editor_field($_POST, 'slug');
         $lang = editor_field($_POST, 'lang');
         $revision = editor_field($_POST, 'revision');
@@ -98,17 +98,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
         if (!blog_slug_valid($slug) || !isset(BLOG_LANGUAGES[$lang])) {
             $message = 'Vælg sprog og brug små bogstaver, tal og bindestreger i URL-navnet.';
-        } elseif ($action !== 'unpublish' && (
-            in_array('', $submitted, true) || !preg_match('//u', implode('', $submitted))
-            || strlen($submitted['title']) > 240
-            || strlen($submitted['description']) > 640 || strlen($submitted['body']) > 50000
-        )) {
+        } elseif (in_array($action, ['draft', 'publish', 'preview'], true) && !blog_draft_valid($submitted)) {
             $message = 'Udfyld titel, beskrivelse og tekst inden for feltgrænserne.';
         } elseif ($action === 'preview') {
             $preview = $submitted;
         } elseif (blog_save($lang, $slug, $submitted, $action, $revision)) {
             $_SESSION['notice'] = ['draft' => 'Kladden er gemt.', 'publish' => 'Artiklen er udgivet.',
-                'unpublish' => 'Artiklen er trukket tilbage.'][$action];
+                'unpublish' => 'Artiklen er trukket tilbage.', 'reject' => 'Kladden er afvist.'][$action];
             editor_redirect(editor_url($slug, $lang));
         } else {
             $message = 'Artiklen er ændret siden du åbnede den. Kopiér dine ændringer, og åbn artiklen igen.';
@@ -159,7 +155,7 @@ unset($_SESSION['notice']);
         <li><?= blog_escape((string) $key) ?>
           <?php foreach (BLOG_LANGUAGES as $locale => $label): ?>
             <a href="<?= blog_escape(editor_url((string) $key, $locale)) ?>"><?= $label ?></a>
-            (<?= isset($versions[$locale]['published']) ? 'udgivet' : (isset($versions[$locale]['draft']) ? 'kladde' : 'ny') ?>)
+            (<?= isset($versions[$locale]['published']) ? 'udgivet' : (isset($versions[$locale]['rejected']) ? 'afvist' : (isset($versions[$locale]['draft']) ? 'kladde' : 'ny')) ?>)
           <?php endforeach; ?>
         </li>
       <?php endforeach; ?>
@@ -203,6 +199,8 @@ unset($_SESSION['notice']);
         <button name="action" value="publish">Udgiv</button>
         <?php if (isset($entry['published'])): ?>
           <button name="action" value="unpublish" formnovalidate>Træk tilbage</button>
+        <?php elseif (isset($entry['draft']) && !isset($entry['rejected'])): ?>
+          <button name="action" value="reject" formnovalidate>Afvis kladde</button>
         <?php endif; ?>
       </div>
     </form>

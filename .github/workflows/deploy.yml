@@ -53,6 +53,7 @@ jobs:
             .github/**
             design/**
             tests/**
+            scripts/**
             README.md
             .nojekyll
 
@@ -62,6 +63,8 @@ jobs:
           FEEDBACK_SMTP_PASSWORD: ${{ secrets.FEEDBACK_SMTP_PASSWORD }}
           TRUCKSPOTTING_ADMIN_HASH: ${{ secrets.TRUCKSPOTTING_ADMIN_HASH }}
           TRUCKSPOTTING_API_HASH: ${{ secrets.TRUCKSPOTTING_API_HASH }}
+          TRUCKSPOTTING_BLOG_TOKEN: ${{ secrets.TRUCKSPOTTING_BLOG_TOKEN }}
+          TRUCKSPOTTING_BLOG_MODE: ${{ vars.TRUCKSPOTTING_BLOG_MODE }}
         run: |
           # truckspotting/forslag/index.php og behandl/index.php læser config.php fra truckspotting-data ved siden af public_html.
           # Mailen bruger samme postkasse som feedback. admin_hash er adgangskoden til siden behandl, gemt som hash.
@@ -83,6 +86,11 @@ jobs:
             if ($hash !== "") $cfg["admin_hash"] = $hash;
             $api = trim((string) getenv("TRUCKSPOTTING_API_HASH"));
             if ($api !== "") $cfg["api_hash"] = $api;
+            $blog = (string) getenv("TRUCKSPOTTING_BLOG_TOKEN");
+            if (strlen($blog) >= 32) {
+              $cfg["blog_token_hash"] = hash("sha256", $blog);
+              $cfg["blog_auto_publish"] = getenv("TRUCKSPOTTING_BLOG_MODE") === "publish";
+            }
             if ($cfg) file_put_contents(getenv("RUNNER_TEMP") . "/truckspotting-data/config.php", "<?php return " . var_export($cfg, true) . ";\n");
           '
 
