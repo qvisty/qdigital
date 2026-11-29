@@ -136,9 +136,10 @@ $hubUrl = $lang === 'da' ? '/blog/' : '/blog/en/';
   <?php if ($hub): ?>
     <div class="projects blog-list">
       <?php foreach (BLOG_PRODUCTS as $id => $details): ?>
+        <?php $productLang = isset($details['languages'][$lang]) ? $lang : $details['default']; ?>
         <article class="product">
-          <h2><a href="/blog/<?= $id ?>/<?= $lang ?>/"><?= blog_escape($details['name']) ?></a></h2>
-          <p><?= blog_escape($details['descriptions'][$lang]) ?></p>
+          <h2><a href="/blog/<?= $id ?>/<?= $productLang ?>/"><?= blog_escape($details['name']) ?></a></h2>
+          <p lang="<?= $productLang ?>"><?= blog_escape($details['descriptions'][$productLang]) ?></p>
         </article>
       <?php endforeach; ?>
     </div>
@@ -160,7 +161,11 @@ $hubUrl = $lang === 'da' ? '/blog/' : '/blog/en/';
     </div>
   <?php endif; ?>
   <?php if (!$hub): ?>
-    <p><a href="https://play.google.com/store/apps/details?id=<?= BLOG_PRODUCT['play'] ?>"><?= $download ?></a></p>
+    <?php if (isset(BLOG_PRODUCT['play'])): ?>
+      <p><a href="https://play.google.com/store/apps/details?id=<?= BLOG_PRODUCT['play'] ?>"><?= $download ?></a></p>
+    <?php else: ?>
+      <p><a href="<?= blog_escape(BLOG_PRODUCT['site']) ?>">Besøg <?= blog_escape(BLOG_PRODUCT['name']) ?></a></p>
+    <?php endif; ?>
   <?php endif; ?>
 </main>
 </body>

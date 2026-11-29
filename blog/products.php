@@ -31,6 +31,41 @@ const BLOG_PRODUCTS = [
             'pt-BR' => 'Dicas e guias sobre o Pocket SSH, um terminal SSH para Android.',
         ],
     ],
+    'nemregner' => [
+        'name' => 'Nem Beregner',
+        'data' => 'nemregner-blog',
+        'default' => 'da',
+        'site' => 'https://www.nemregner.dk/',
+        'languages' => ['da' => 'Dansk'],
+        'descriptions' => ['da' => 'Eksempler og guides til beregning af løn, lån og hverdagstal.'],
+    ],
+    'crowns' => [
+        'name' => 'Crowns',
+        'data' => 'crowns-blog',
+        'default' => 'da',
+        'play' => 'com.qvisty.crowns',
+        'languages' => ['da' => 'Dansk', 'en' => 'English'],
+        'descriptions' => [
+            'da' => 'Spilleguides og løsningsstrategier til logikspillet Crowns.',
+            'en' => 'How-to guides and solving strategies for the Crowns logic game.',
+        ],
+    ],
+    'censorfordeling' => [
+        'name' => 'Censorfordeling',
+        'data' => 'censorfordeling-blog',
+        'default' => 'da',
+        'site' => 'https://censorfordeling.dk/',
+        'languages' => ['da' => 'Dansk'],
+        'descriptions' => ['da' => 'Guides til planlægning og fordeling af censorer til mundtlige prøver.'],
+    ],
+    'ordstriben' => [
+        'name' => 'Ordstriben',
+        'data' => 'ordstriben-blog',
+        'default' => 'da',
+        'site' => '/ordstriben/',
+        'languages' => ['da' => 'Dansk'],
+        'descriptions' => ['da' => 'Guides til dansk diktering på Android og nyt fra Ordstribens test.'],
+    ],
 ];
 
 const BLOG_UI = [
