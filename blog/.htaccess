@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^(?:truckspotting|pocketssh)(?:/.*)?$ index.php [L]
+RewriteRule ^en/?$ index.php [L]

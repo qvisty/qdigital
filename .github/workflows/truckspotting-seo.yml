@@ -1,4 +1,4 @@
-name: Truckspotting SEO
+name: Q Digital Blog SEO
 
 on:
   schedule:
@@ -9,13 +9,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: truckspotting-seo
+  group: qdigital-blog-seo
   cancel-in-progress: false
 
 jobs:
   articles:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [truckspotting, pocketssh]
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -31,5 +35,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.TRUCKSPOTTING_CLAUDE_MODEL || 'claude-haiku-4-5-20251001' }}
           BLOG_TOKEN: ${{ secrets.TRUCKSPOTTING_BLOG_TOKEN }}
-          BLOG_MODE: ${{ vars.TRUCKSPOTTING_BLOG_MODE || 'draft' }}
+          BLOG_MODE: ${{ vars.TRUCKSPOTTING_BLOG_MODE || 'publish' }}
+          BLOG_PRODUCT: ${{ matrix.product }}
         run: python scripts/truckspotting_seo.py
