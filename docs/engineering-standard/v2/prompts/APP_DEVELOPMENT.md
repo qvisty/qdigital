@@ -1,0 +1,2 @@
+# Appudvikling
+Tillæg til ny/genstart. Kvalificér målgruppe, platform (Android/iOS/Windows/web/andet), integration, tilgængelighed, offline/lokal behandling, privacy, performance, distribution, opdatering, licens og driftsøkonomi efter behov. Verificér aktuelle platform- og butikskrav inden irreversible valg. Vælg små tekniske forsøg for risikable integrationer; test på faktiske målplatforme. Ingen butikspublicering uden særskilt mandat.
