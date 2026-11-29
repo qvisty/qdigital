@@ -1,0 +1,20 @@
+.blog {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+.blog h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.blog h2 { margin-bottom: .4rem; }
+.blog p { margin: 1rem 0; }
+.blog article { margin: 1.6rem 0; }
+.blog-nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.blog-intro { font-size: 1.15rem; }
+.blog a { text-decoration: underline; text-underline-offset: .2em; }
+.blog form { display: grid; gap: .85rem; max-width: 100%; margin: 1rem 0; }
+.blog label { display: grid; gap: .3rem; }
+.blog input, .blog select, .blog textarea, .blog button {
+  font: inherit;
+  padding: .5rem;
+}
+.blog textarea { resize: vertical; }
+.blog-actions { display: flex; flex-wrap: wrap; gap: .5rem; }

@@ -80,3 +80,20 @@ Trinkort er kortbunken til vejledninger trin for trin. Hver session har sit eget
 4. `GET` med headeren `X-Api-Key` giver de rå data. Det er samme nøgle som loggen, `ORDSTRIBEN_LOG_API_HASH`.
 5. Data ældre end 13 måneder slettes. IP adresser gemmes aldrig. Findes filen `ordstriben-data/stats/lukket`, svarer alle kald 503.
 6. `tests/ordstriben-stats.sh` tester det hele lokalt med PHP.
+
+## Truckspotting-blog
+
+Den danske blog ligger på `/truckspotting/blog/da/` og den engelske på
+`/truckspotting/blog/en/`. Log ind på `/truckspotting/blog/redaktion/` med
+samme adgangskode som til behandlingen af katalogforslag. Første deployment
+opretter bloggens mappe på Simply. Redaktionen kræver `TRUCKSPOTTING_ADMIN_HASH`.
+
+Vælg sprog, titel, beskrivelse og URL-navn. Brug samme URL-navn til de to
+sprogversioner af en artikel. Bloggen linker mellem dem, når begge er udgivet.
+Brødteksten skrives som almindelig tekst med en tom linje mellem afsnit.
+Forhåndsvisning er kun synlig i redaktionen. En gemt kladde ændrer ikke en
+allerede udgivet artikel. Udgiv og træk tilbage virker straks uden CI.
+
+Indholdet gemmes i `truckspotting-data/blog/articles.json` uden for
+`public_html`. Tag backup af filen sammen med de øvrige data på Simply.
+Bloggen har et dynamisk sitemap på `/truckspotting/blog/sitemap.xml`.

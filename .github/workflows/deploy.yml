@@ -71,6 +71,8 @@ jobs:
           # truckspotting/venner/index.php kræver mappen truckspotting-data/venner. Saltet laver scriptet selv første gang.
           mkdir -p "$RUNNER_TEMP/truckspotting-data/venner"
           touch "$RUNNER_TEMP/truckspotting-data/venner/.keep"
+          mkdir -p "$RUNNER_TEMP/truckspotting-data/blog"
+          touch "$RUNNER_TEMP/truckspotting-data/blog/.keep"
           php -r '
             $cfg = [];
             if ((string) getenv("FEEDBACK_SMTP_PASSWORD") !== "") {

@@ -6,3 +6,4 @@ Disallow: /truckspotting/venner/
 Disallow: /ordstriben/log/
 
 Sitemap: https://qdigital.dk/sitemap.xml
+Sitemap: https://qdigital.dk/truckspotting/blog/sitemap.xml
