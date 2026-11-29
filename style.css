@@ -179,3 +179,6 @@ body > main:not(.wrap) h1 { color: var(--accent); }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
 .card p { margin: 0; color: var(--muted); }
 body > main:not(.wrap) footer { margin-top: 56px; color: var(--muted); font-size: .9rem; }
+
+/* Relaterede links på produktsider. */
+.product-links { margin-top: 20px; }
