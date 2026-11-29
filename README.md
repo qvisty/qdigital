@@ -2,6 +2,8 @@
 
 **QDEP er min personlige udviklingsprofil; QDES er den åbne, fælles udviklingsstandard for alle.**
 
+**QDEX** er samlebetegnelsen for QDES og QDEP.
+
 ## Start her: QDEP og QDES
 
 **[Åbn din Q Digital Engineering Profile (QDEP)](docs/qdep/START_HERE.md)**
