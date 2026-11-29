@@ -1,9 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const BLOG_PATH = '/truckspotting/blog/';
 const BLOG_ORIGIN = 'https://qdigital.dk';
-const BLOG_LANGUAGES = ['da' => 'Dansk', 'en' => 'English'];
 
 function blog_escape(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -14,7 +12,7 @@ function blog_paragraphs(string $body): array {
 }
 
 function blog_directory(): string {
-    return (getenv('TRUCKSPOTTING_DATA') ?: dirname(__DIR__, 3) . '/truckspotting-data') . '/blog';
+    return (getenv('TRUCKSPOTTING_DATA') ?: dirname(__DIR__, 2) . '/truckspotting-data') . '/' . BLOG_PRODUCT['data'];
 }
 
 function blog_read(): array {
@@ -95,6 +93,7 @@ function blog_save(string $lang, string $slug, array $draft, string $action, str
         $entry['revision'] = bin2hex(random_bytes(16));
         if ($action === 'unpublish') {
             unset($entry['published']);
+            $entry['published_once'] = true;
         } elseif ($action === 'reject') {
             $entry['rejected'] = true;
         } else {
@@ -102,6 +101,7 @@ function blog_save(string $lang, string $slug, array $draft, string $action, str
             $entry['draft'] = $draft;
             if ($action === 'publish') {
                 $entry['published'] = $draft + ['updated' => gmdate('Y-m-d')];
+                $entry['published_once'] = true;
             }
         }
         $articles[$slug][$lang] = $entry;

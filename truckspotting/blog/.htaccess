@@ -1,3 +1,4 @@
 RewriteEngine On
-RewriteRule ^(?:da|en)(?:/[a-z0-9-]+)?/?$ index.php [L]
-RewriteRule ^sitemap\.xml$ index.php [L]
+RewriteRule ^(?:index\.php)?$ /blog/truckspotting/da/ [R=301,L]
+RewriteRule ^((?:da|en)(?:/[a-z0-9-]+)?/?|sitemap\.xml)$ /blog/truckspotting/$1 [R=301,L]
+RewriteRule ^((?:redaktion|automation)/?)$ /blog/truckspotting/$1 [R=308,L]

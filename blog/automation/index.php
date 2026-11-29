@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
-require dirname(__DIR__) . '/content.php';
+if (!defined('BLOG_PRODUCT')) {
+    http_response_code(404);
+    exit;
+}
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
@@ -24,8 +27,21 @@ date_default_timezone_set('Europe/Copenhagen');
 $week = date('o-\WW');
 $mode = ($config['blog_auto_publish'] ?? false) ? 'publish' : 'draft';
 $method = $_SERVER['REQUEST_METHOD'];
+
+function pending_versions(array $versions, string $week): ?array {
+    foreach (BLOG_LANGUAGES as $lang => $label) {
+        $entry = $versions[$lang] ?? [];
+        if (($entry['generated_week'] ?? '') !== $week
+            || !isset($entry['draft'], $entry['revision'])
+            || isset($entry['published']) || isset($entry['published_once']) || isset($entry['rejected'])) {
+            return null;
+        }
+    }
+    return $versions;
+}
 if ($method === 'GET') {
     $inventory = [];
+    $pending = null;
     foreach (blog_read() as $slug => $versions) {
         $titles = [];
         $published = [];
@@ -35,6 +51,11 @@ if ($method === 'GET') {
                 $published[$lang] = blog_url($lang, (string) $slug);
             }
         }
+        if ($mode === 'publish' && pending_versions($versions, $week) !== null) {
+            $pending = ['slug' => (string) $slug,
+                'versions' => array_map(fn ($entry) => $entry['draft'], $versions),
+                'revisions' => array_map(fn ($entry) => $entry['revision'], $versions)];
+        }
         $inventory[] = [
             'slug' => (string) $slug,
             'titles' => $titles,
@@ -42,7 +63,7 @@ if ($method === 'GET') {
             'generated_week' => $versions['da']['generated_week'] ?? null,
         ];
     }
-    automation_reply(200, ['week' => $week, 'mode' => $mode, 'articles' => $inventory]);
+    automation_reply(200, ['week' => $week, 'mode' => $mode, 'articles' => $inventory, 'pending' => $pending]);
 }
 
 if ($method !== 'POST') {
@@ -56,12 +77,41 @@ if ($raw === false || strlen($raw) > 105000) {
 }
 $request = json_decode($raw, true);
 $slug = $request['slug'] ?? '';
-$versions = $request['versions'] ?? null;
-if (!is_string($slug) || !blog_slug_valid($slug) || !is_array($versions) || count($versions) !== 2) {
+if (!is_string($slug) || !blog_slug_valid($slug)) {
     automation_reply(400, ['error' => 'Invalid article']);
 }
 if (($request['week'] ?? '') !== $week || ($request['mode'] ?? '') !== $mode) {
     automation_reply(409, ['error' => 'Week or publishing mode changed']);
+}
+if (($request['action'] ?? '') === 'promote') {
+    if ($mode !== 'publish') {
+        automation_reply(409, ['error' => 'Automatic publication disabled']);
+    }
+    $revisions = $request['revisions'] ?? [];
+    $saved = blog_update(function (array $articles) use ($slug, $week, $revisions): ?array {
+        $pending = pending_versions($articles[$slug] ?? [], $week);
+        if ($pending === null || !is_array($revisions)) {
+            return null;
+        }
+        foreach ($pending as $lang => $entry) {
+            if (($revisions[$lang] ?? '') !== $entry['revision']) {
+                return null;
+            }
+            $entry['published'] = $entry['draft'] + ['updated' => date('Y-m-d')];
+            $entry['published_once'] = true;
+            $entry['revision'] = bin2hex(random_bytes(16));
+            $articles[$slug][$lang] = $entry;
+        }
+        return $articles;
+    });
+    if (!$saved) {
+        automation_reply(409, ['error' => 'Draft changed or is no longer eligible']);
+    }
+    automation_reply(200, ['mode' => $mode, 'slug' => $slug]);
+}
+$versions = $request['versions'] ?? null;
+if (!is_array($versions) || count($versions) !== count(BLOG_LANGUAGES)) {
+    automation_reply(400, ['error' => 'Invalid language versions']);
 }
 
 foreach (BLOG_LANGUAGES as $lang => $label) {
@@ -85,6 +135,7 @@ $saved = blog_update(function (array $articles) use ($slug, $versions, $mode, $w
         $entry = ['draft' => $draft, 'revision' => bin2hex(random_bytes(16)), 'generated_week' => $week];
         if ($mode === 'publish') {
             $entry['published'] = $draft + ['updated' => date('Y-m-d')];
+            $entry['published_once'] = true;
         }
         $articles[$slug][$lang] = $entry;
     }

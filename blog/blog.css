@@ -18,3 +18,8 @@
 }
 .blog textarea { resize: vertical; }
 .blog-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.blog-hero { padding: 3.75rem 0; }
+.blog-nav { margin-top: 1rem; }
+.blog-article { max-width: 45rem; }
+.blog-article p { margin: 1.4rem 0; }
+.blog-list h2 { margin: 0 0 .5rem; font-size: 1.25rem; }

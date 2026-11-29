@@ -81,64 +81,44 @@ Trinkort er kortbunken til vejledninger trin for trin. Hver session har sit eget
 5. Data ældre end 13 måneder slettes. IP adresser gemmes aldrig. Findes filen `ordstriben-data/stats/lukket`, svarer alle kald 503.
 6. `tests/ordstriben-stats.sh` tester det hele lokalt med PHP.
 
-## Truckspotting-blog
+## Q Digital Blog
 
-Den danske blog ligger på `/truckspotting/blog/da/` og den engelske på
-`/truckspotting/blog/en/`. Log ind på `/truckspotting/blog/redaktion/` med
-samme adgangskode som til behandlingen af katalogforslag. Første deployment
-opretter bloggens mappe på Simply. Redaktionen kræver `TRUCKSPOTTING_ADMIN_HASH`.
+Bloggen ligger på `/blog/` og `/blog/en/`. Truckspotting udgives på dansk og
+engelsk. Pocket SSH udgives på dansk, engelsk, tysk, fransk, spansk og
+brasiliansk portugisisk. De tidligere Truckspotting-adresser viderestiller.
 
-Vælg sprog, titel, beskrivelse og URL-navn. Brug samme URL-navn til de to
-sprogversioner af en artikel. Bloggen linker mellem dem, når begge er udgivet.
-Brødteksten skrives som almindelig tekst med en tom linje mellem afsnit.
-Forhåndsvisning er kun synlig i redaktionen. En gemt kladde ændrer ikke en
-allerede udgivet artikel. Udgiv og træk tilbage virker straks uden CI.
+Log ind på `/blog/truckspotting/redaktion/` eller `/blog/pocketssh/redaktion/`
+med adgangskoden til Truckspottings katalogforslag. Her kan du forhåndsvise,
+redigere, udgive, afvise og trække artikler tilbage. Brug samme URL-navn
+til sprogversionerne af samme artikel. Brødteksten skrives som almindelig
+tekst med en tom linje mellem afsnit.
 
-Indholdet gemmes i `truckspotting-data/blog/articles.json` uden for
-`public_html`. Tag backup af filen sammen med de øvrige data på Simply.
-Bloggen har et dynamisk sitemap på `/truckspotting/blog/sitemap.xml`.
+Artiklerne gemmes uden for `public_html` i mapperne `truckspotting-data/blog/`
+og `truckspotting-data/pocketssh-blog/`. Tag backup af begge `articles.json`.
+Hvert produkt har et dynamisk sitemap på `/blog/<produkt>/sitemap.xml`.
 
-### Automatisk emnevalg og kladder
+### Automatisk udgivelse
 
-Workflowen **Truckspotting SEO** kører mandag kl. 07.23 UTC og kan startes
-manuelt fra Actions. Den læser de seneste afsluttede søgedata fra Search
-Console for Q Digitals forside og Truckspotting-sider, indsender bloggens
-sitemap første gang og logger indekseringsstatus for op til to publicerede
-sider. Search Console viser søgninger, hvor sitet allerede har været synligt.
-Hvis der mangler relevante søgesignaler, bruger Claude de verificerede
-produktfakta og ugens kategori.
+**Q Digital Blog SEO** kører mandag kl. 07.23 UTC og kan startes manuelt i
+Actions. Jobbet læser Google Search Console, indsender hvert produkts sitemap
+første gang og følger indekseringen. Claude skriver højst ét nyt emne pr.
+produkt pr. uge på alle produktets blogsprog. Hvert produkt har sin egen
+rotation af funktionsspotlights, guides og andre relevante emner.
 
-Jobbet roterer mellem funktionsspotlights, appguides, spottingguides,
-samlingsidéer og spørgsmål og svar. Det gemmer højst ét artikelpar pr.
-kalenderuge, ét på dansk og ét på engelsk. Eksisterende artikler og kladder
-overskrives aldrig. Redaktionen kan forhåndsvise, redigere, udgive eller
-afvise kladderne enkeltvis. En afvist kladde kan åbnes igen fra oversigten.
+Automatisk udgivelse er standard og kræver særskilt redaktionel kontrol
+med Claude. Ugens automatisk oprettede kladde kan udgives ved samme kontrol,
+hvis ingen sprogversion er afvist eller tidligere udgivet. Sæt Actions-variablen
+`TRUCKSPOTTING_BLOG_MODE` til `draft` og kør **Udgiv til Simply** for i
+stedet at kræve manuel godkendelse for begge produkter. Udgivelse opdaterer
+sider og sitemaps direkte på Simply.
 
-#### Opsætning i GitHub og Google
+### Adgang
 
-1. Aktivér Google Search Console API i et Google Cloud-projekt. Opret en
-   servicekonto, og giv dens mailadresse adgang til den verificerede
-   Search Console-ejendom. Brug Fuld adgang, så kontoen kan indsende sitemap.
-2. Gem servicekontoens JSON-nøgle som Actions-hemmeligheden
-   `GSC_SERVICE_ACCOUNT_JSON`. Ejendommen er som standard
-   `sc-domain:qdigital.dk`. Brug Actions-variablen `GSC_PROPERTY`, hvis den
-   verificerede ejendom i stedet er URL-præfikset `https://qdigital.dk/`.
-3. Opret Actions-hemmeligheden `ANTHROPIC_API_KEY` med en Anthropic API-nøgle.
-   Standardmodellen er Claude Haiku 4.5. Variablen
-   `TRUCKSPOTTING_CLAUDE_MODEL` kan ændre modellen.
-4. Opret en tilfældig nøgle med `openssl rand -hex 32`, og gem den som
-   Actions-hemmeligheden `TRUCKSPOTTING_BLOG_TOKEN`. Simply-deployment gemmer
-   kun dens SHA-256-hash uden for webroden. Den eksisterende
-   `TRUCKSPOTTING_ADMIN_HASH` bruges til login på redaktionen.
-5. Kør **Udgiv til Simply** fra `main`, og kør dernæst **Truckspotting SEO**.
-   Bekræft, at begge kladder findes i redaktionen, og gennemgå loggen i Actions.
-
-#### Skift til automatisk udgivelse
-
-Sæt Actions-variablen `TRUCKSPOTTING_BLOG_MODE` til `publish`, og kør
-**Udgiv til Simply** én gang. Derefter gennemgår Claude nye artikelpar med
-en separat kontrol inden automatisk udgivelse. De eksisterende kladder
-afventer fortsat redaktionens godkendelse. Sæt variablen tilbage til
-`draft` og kør **Udgiv til Simply** for at vende tilbage til kladder.
-Udgivelse af hver artikel sker direkte på Simply uden nyt build eller
-deployment. Google afgør selv, hvornår en side indekseres.
+- `GSC_SERVICE_ACCOUNT_JSON` er JSON-nøglen til en Google Cloud-servicekonto
+  med Search Console API aktiveret og Fuld adgang til ejendommen.
+  Standard er `sc-domain:qdigital.dk`. Variablen `GSC_PROPERTY` kan ændre den.
+- `ANTHROPIC_API_KEY` er en Anthropic API-nøgle. Standardmodellen er
+  Claude Haiku 4.5. Variablen `TRUCKSPOTTING_CLAUDE_MODEL` kan ændre modellen.
+- `TRUCKSPOTTING_BLOG_TOKEN` er en tilfældig nøgle på mindst 32 tegn.
+  Simply-deployment gemmer kun dens SHA-256-hash uden for webroden.
+- `TRUCKSPOTTING_ADMIN_HASH` er den eksisterende adgang til redaktionen.

@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
-require dirname(__DIR__) . '/content.php';
+if (!defined('BLOG_PRODUCT')) {
+    http_response_code(404);
+    exit;
+}
 
 const EDITOR_PATH = BLOG_PATH . 'redaktion/';
 
@@ -124,17 +127,19 @@ unset($_SESSION['notice']);
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Truckspotting · Redaktion</title>
+  <title><?= blog_escape(BLOG_PRODUCT['name']) ?> · Redaktion</title>
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="<?= BLOG_PATH ?>blog.css">
+  <link rel="stylesheet" href="/blog/blog.css">
 </head>
 <body>
 <main class="blog">
   <nav class="blog-nav">
-    <a href="<?= blog_url('da') ?>">Dansk blog</a>
-    <a href="<?= blog_url('en') ?>">Engelsk blog</a>
+    <a href="/blog/">Q Digital Blog</a>
+    <?php foreach (BLOG_LANGUAGES as $locale => $label): ?>
+      <a href="<?= blog_url($locale) ?>" lang="<?= $locale ?>"><?= $label ?></a>
+    <?php endforeach; ?>
   </nav>
-  <h1>Truckspotting · Redaktion</h1>
+  <h1><?= blog_escape(BLOG_PRODUCT['name']) ?> · Redaktion</h1>
   <?php if ($message !== ''): ?><p role="alert"><?= blog_escape($message) ?></p><?php endif; ?>
   <?php if ($notice !== ''): ?><p role="status"><?= blog_escape($notice) ?></p><?php endif; ?>
   <?php if (!$loggedIn): ?>

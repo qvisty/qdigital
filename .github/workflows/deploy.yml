@@ -64,7 +64,7 @@ jobs:
           TRUCKSPOTTING_ADMIN_HASH: ${{ secrets.TRUCKSPOTTING_ADMIN_HASH }}
           TRUCKSPOTTING_API_HASH: ${{ secrets.TRUCKSPOTTING_API_HASH }}
           TRUCKSPOTTING_BLOG_TOKEN: ${{ secrets.TRUCKSPOTTING_BLOG_TOKEN }}
-          TRUCKSPOTTING_BLOG_MODE: ${{ vars.TRUCKSPOTTING_BLOG_MODE }}
+          TRUCKSPOTTING_BLOG_MODE: ${{ vars.TRUCKSPOTTING_BLOG_MODE || 'publish' }}
         run: |
           # truckspotting/forslag/index.php og behandl/index.php læser config.php fra truckspotting-data ved siden af public_html.
           # Mailen bruger samme postkasse som feedback. admin_hash er adgangskoden til siden behandl, gemt som hash.
@@ -74,8 +74,8 @@ jobs:
           # truckspotting/venner/index.php kræver mappen truckspotting-data/venner. Saltet laver scriptet selv første gang.
           mkdir -p "$RUNNER_TEMP/truckspotting-data/venner"
           touch "$RUNNER_TEMP/truckspotting-data/venner/.keep"
-          mkdir -p "$RUNNER_TEMP/truckspotting-data/blog"
-          touch "$RUNNER_TEMP/truckspotting-data/blog/.keep"
+          mkdir -p "$RUNNER_TEMP/truckspotting-data/blog" "$RUNNER_TEMP/truckspotting-data/pocketssh-blog"
+          touch "$RUNNER_TEMP/truckspotting-data/blog/.keep" "$RUNNER_TEMP/truckspotting-data/pocketssh-blog/.keep"
           php -r '
             $cfg = [];
             if ((string) getenv("FEEDBACK_SMTP_PASSWORD") !== "") {
