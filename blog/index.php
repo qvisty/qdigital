@@ -91,7 +91,7 @@ if ($path !== $canonical) {
     exit;
 }
 header('Cache-Control: no-cache');
-$languageLinks = $hub ? ['da' => 'Dansk', 'en' => 'English'] : BLOG_LANGUAGES;
+$languageLinks = $hub ? ['da' => 'Dansk', 'en' => 'English'] : array_intersect_key(BLOG_LANGUAGES, $alternates);
 [$allArticles, $empty, $download] = BLOG_UI[$lang];
 $hubUrl = $lang === 'da' ? '/blog/' : '/blog/en/';
 ?>
@@ -124,22 +124,24 @@ $hubUrl = $lang === 'da' ? '/blog/' : '/blog/en/';
   </div>
 </header>
 <main class="wrap">
-  <nav class="blog-nav">
-    <?php foreach ($languageLinks as $locale => $label): ?>
-      <?php if ($locale === $lang): ?>
-        <b aria-current="page"><?= $label ?></b>
-      <?php else: ?>
-        <a href="<?= $alternates[$locale] ?? blog_url($locale) ?>" lang="<?= $locale ?>"><?= $label ?></a>
-      <?php endif; ?>
-    <?php endforeach; ?>
-  </nav>
+  <?php if (count($languageLinks) > 1): ?>
+    <nav class="blog-nav">
+      <?php foreach ($languageLinks as $locale => $label): ?>
+        <?php if ($locale === $lang): ?>
+          <b lang="<?= $locale ?>" aria-current="page"><?= $label ?></b>
+        <?php else: ?>
+          <a href="<?= $alternates[$locale] ?>" lang="<?= $locale ?>"><?= $label ?></a>
+        <?php endif; ?>
+      <?php endforeach; ?>
+    </nav>
+  <?php endif; ?>
   <?php if ($hub): ?>
     <div class="projects blog-list">
       <?php foreach (BLOG_PRODUCTS as $id => $details): ?>
-        <?php $productLang = isset($details['languages'][$lang]) ? $lang : $details['default']; ?>
+        <?php if (!isset($details['languages'][$lang])) { continue; } ?>
         <article class="product">
-          <h2><a href="/blog/<?= $id ?>/<?= $productLang ?>/"><?= blog_escape($details['name']) ?></a></h2>
-          <p lang="<?= $productLang ?>"><?= blog_escape($details['descriptions'][$productLang]) ?></p>
+          <h2><a href="/blog/<?= $id ?>/<?= $lang ?>/"><?= blog_escape($details['name']) ?></a></h2>
+          <p><?= blog_escape($details['descriptions'][$lang]) ?></p>
         </article>
       <?php endforeach; ?>
     </div>
