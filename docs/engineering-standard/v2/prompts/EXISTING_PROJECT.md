@@ -1,0 +1,2 @@
+# Adoption i eksisterende projekt
+Læs ADOPTION.md og lokale instrukser; kontrollér branch, ændringer, PR, kode, tests og dokumentation. Kortlæg hvad der allerede dækkes. Foreslå proportional adoption, bevar eksisterende mandat og native memory. Ved godkendt adoption: separat gren/PR, genbrug eksisterende dokumenter, pin standard og samarbejdsprofil, etabler/tilpas Living Brain, invarianter, evidens og kvalitetskrav. Ingen produktændring alene ved adoption. Rapportér faktiske checks, afvigelser og rollback.
