@@ -164,7 +164,7 @@ $hubUrl = $lang === 'da' ? '/blog/' : '/blog/en/';
     <?php if (isset(BLOG_PRODUCT['play'])): ?>
       <p><a href="https://play.google.com/store/apps/details?id=<?= BLOG_PRODUCT['play'] ?>"><?= $download ?></a></p>
     <?php else: ?>
-      <p><a href="<?= blog_escape(BLOG_PRODUCT['site']) ?>">Besøg <?= blog_escape(BLOG_PRODUCT['name']) ?></a></p>
+      <p><a href="<?= blog_escape(BLOG_PRODUCT['site']) ?>"><?= blog_escape(BLOG_PRODUCT['site_label'] ?? 'Besøg ' . BLOG_PRODUCT['name']) ?></a></p>
     <?php endif; ?>
   <?php endif; ?>
 </main>
