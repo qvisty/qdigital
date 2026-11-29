@@ -1,0 +1,2 @@
+# Genstart
+Identificér gammelt og nyt repo; gammelt er læsende reference. Kortlæg faktisk adfærd, krav, tests, erfaringer og fejl med revisionsreferencer. Skeln gammel adfærd fra godkendte nye krav. Brug starterens REBOOT_FROM_EXISTING hvor relevant. Foreslå ny retning, afklar væsentlige valg, etabler nyt projektgrundlag efter godkendelse. Ingen ændring/sletning af gammel version; genbrug kode kun efter faglig og licensmæssig vurdering.
