@@ -1,5 +1,25 @@
 # Q Digital
 
+## Start her: Q Digital Engineering v2
+
+**[Åbn Engineering Gateway](docs/engineering-standard/v2/START_HERE.md)**
+
+Én fælles indgang til nye projekter, eksisterende projekter, appudvikling, AI Project Starter, genstart og kvalitetsreview.
+
+Kopiér denne prompt til Codex, Claude Code eller en anden udviklingsagent:
+
+```text
+Jeg vil anvende Q Digital Engineering Standard v2.
+
+Læs https://github.com/qvisty/qdigital/blob/main/docs/engineering-standard/v2/START_HERE.md
+
+Hjælp mig i gang.
+```
+
+Agenten undersøger konteksten og vælger den relevante arbejdsproces. Ved behov bruger den valgkort og trinkort. Agenten skal have læseadgang til standarden.
+
+[Den fælles standard](docs/engineering-standard/v2/README.md) · [AI Project Starter](https://github.com/qvisty/ai-project-starter)
+
 Firmaets hjemmeside på https://qdigital.dk/ med engelsk version på /en/.
 
 Siden er ren HTML og CSS uden byggetrin. Den udgives kun til Simply. GitHub Pages er slået fra.
