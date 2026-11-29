@@ -1,5 +1,7 @@
 # QDEP — Q Digital Engineering Profile v1.0.0
 QDEP er Q Digitals personlige udviklingsprofil oven på den offentlige [QDES](https://github.com/qvisty/qdes). Den supplerer standarden, erstatter den ikke. Ingen hemmeligheder eller fortrolige projektoplysninger her: dette repository er offentligt. Private detaljer og licensopsætning findes i ejerens private AI Project Starter og lokale miljø.
+**QDEX** er samlebetegnelsen for QDES og QDEP.
+
 ## Start
 Læs [START_HERE.md](START_HERE.md). Profilen vælges eksplicit af ejeren. Andre brugere skal som udgangspunkt bruge den offentlige QDES, ikke denne profil.
 ## Kvalificerende tilføjelser
