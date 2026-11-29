@@ -1,0 +1,35 @@
+name: Truckspotting SEO
+
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: truckspotting-seo
+  cancel-in-progress: false
+
+jobs:
+  articles:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer Google-klient
+        run: python -m pip install 'google-auth[requests]>=2.38,<3'
+      - name: Hent søgedata og opret næste artikelpar
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY || 'sc-domain:qdigital.dk' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.TRUCKSPOTTING_CLAUDE_MODEL || 'claude-haiku-4-5-20251001' }}
+          BLOG_TOKEN: ${{ secrets.TRUCKSPOTTING_BLOG_TOKEN }}
+          BLOG_MODE: ${{ vars.TRUCKSPOTTING_BLOG_MODE || 'draft' }}
+        run: python scripts/truckspotting_seo.py

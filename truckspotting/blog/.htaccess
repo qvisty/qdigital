@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^(?:da|en)(?:/[a-z0-9-]+)?/?$ index.php [L]
+RewriteRule ^sitemap\.xml$ index.php [L]
