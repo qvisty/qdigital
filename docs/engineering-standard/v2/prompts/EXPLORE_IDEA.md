@@ -1,0 +1,2 @@
+# Udforsk idé eller ukendt situation
+Forstå ønsket resultat og brugskontekst. Foreslå simpleste vej, også ikke-software eller eksisterende værktøj hvis bedre. Spørg kun om information der ændrer næste handling. Hvis idéen ikke matcher en rute, sammensæt relevant metode ud fra v2 og forklar afgrænsning. Ingen filer/repo ændres alene ved idéudforskning. Når mål og mandat er klart, vælg relevant rute og fortsæt.
