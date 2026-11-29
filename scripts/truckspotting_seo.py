@@ -103,7 +103,11 @@ Kilde: https://censorfordeling.dk/""",
     "ordstriben": {
         "name": "Ordstriben", "languages": ("da",),
         "facts": """Ordstriben er under lukket test på Android. Brug produktsitets testvejledning
-som kilde til adgang. Appen indsætter dansk diktering ved markøren via en boble ved
+som kilde til adgang. Testen er gratis. Trin: Meld dig ind i Ordstribens Google-gruppe
+med samme Google-konto som på telefonen, vælg Bliv tester på tilmeldingssiden og
+installér derefter fra Google Play med samme konto. Det kan tage op til en time,
+før appen vises i Play. Feedback findes under Om → Send feedback i appen.
+Appen indsætter dansk diktering ved markøren via en boble ved
 tekstfeltet. Talen omsættes lokalt på telefonen. Undlad at påstå en offentlig lancering,
 understøttelse af iOS eller anden funktionalitet end det beskrevne.
 Kilder: https://qdigital.dk/ordstriben/ og https://qdigital.dk/ordstriben/test/""",
