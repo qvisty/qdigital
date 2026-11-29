@@ -1,0 +1,2 @@
+# SaaS Pegasus
+Tillæg hvis Django er fagligt egnet og Pegasus ikke fravalgt. Undersøg aktuelle officielle generator/CLI og starterens saas-pegasus skill. Vurder nødvendige features, database, drift, licens og omkostninger. Afklar væsentlig konfiguration med valgkort. Generér kun inden for mandat; hemmeligheder indtastes sikkert. Integrér v2 uden at overskrive genereret funktionalitet. Ingen deployment/køb uden godkendelse.
