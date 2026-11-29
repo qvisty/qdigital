@@ -7,12 +7,20 @@
 - [Forside på dansk](https://qdigital.dk/): Oversigt over Q Digitals hjemmesider, systemer og Android apps.
 - [Forside på engelsk](https://qdigital.dk/en/): The same overview in English.
 
+## Hjemmesider og systemer
+
+- [Censorfordeling](https://qdigital.dk/censorfordeling/): Fordeling af censorer mellem skoler.
+- [Nem Beregner](https://qdigital.dk/nemregner/): Danske beregnere til økonomi og hverdag.
+- [mitCV](https://qdigital.dk/mitcv/): Byg og del målrettede CV'er.
+- [Rattid](https://qdigital.dk/rattid/): Booking og planlægning til køreskoler under afprøvning.
+
 ## Android apps
 
 - [Ordstriben](https://qdigital.dk/ordstriben/): Dansk tale til tekst i alle apps på Android. Talen omsættes på telefonen og sendes aldrig. Under test.
 - [Crowns](https://qdigital.dk/crowns/): Roligt dagligt logikspil. Placer én krone i hver række, kolonne og farve.
-- [Truckspotting](https://play.google.com/store/apps/details?id=dk.qdigital.truckspotting): Spil, hvor man spotter lastbiler og samler modellerne.
-- [Pocket SSH Terminal](https://play.google.com/store/apps/details?id=dk.pocketssh): SSH terminal til Android uden konto og uden sky.
+- [Truckspotting](https://qdigital.dk/truckspotting/): Spil, hvor man spotter lastbiler og samler modellerne.
+- [Pocket SSH Terminal](https://qdigital.dk/pocketssh/): SSH terminal til Android uden konto og uden sky.
+- [Lost & Sound BT](https://qdigital.dk/lostandsound/): Find Bluetooth-enheder ved at måle deres signal.
 
 ## Privatliv
 

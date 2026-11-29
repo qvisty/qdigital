@@ -105,7 +105,7 @@ def search_console(property_name, headers, today, product, blog):
         **stats_window, "dimensions": ["query", "page", "country"], "rowLimit": 250,
         "dimensionFilterGroups": [{"filters": [{
             "dimension": "page", "operator": "includingRegex",
-            "expression": r"^https://qdigital[.]dk/(?:$|en/?$|" + re.escape(blog.removeprefix(ORIGIN + "/")) + "/)",
+            "expression": r"^https://qdigital[.]dk/(?:$|en/?$|" + re.escape(blog.removeprefix(ORIGIN + "/")) + r"/|" + blog.rsplit("/", 1)[-1] + r"/)",
         }]}],
     })
     signals = {lang: {} for lang in product["languages"]}

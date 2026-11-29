@@ -36,7 +36,10 @@
   </url>
   <url>
     <loc>https://qdigital.dk/ordstriben/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/ordstriben/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/ordstriben/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/ordstriben/"/>
   </url>
   <url>
     <loc>https://qdigital.dk/ordstriben/privatliv/</loc>
@@ -53,5 +56,110 @@
   <url>
     <loc>https://qdigital.dk/truckspotting/privatliv/</loc>
     <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/censorfordeling/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/censorfordeling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/censorfordeling/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/censorfordeling/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/censorfordeling/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/censorfordeling/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/censorfordeling/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/censorfordeling/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/nemregner/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/nemregner/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/nemregner/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/nemregner/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/nemregner/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/nemregner/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/nemregner/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/nemregner/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/mitcv/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/mitcv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/mitcv/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/mitcv/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/mitcv/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/mitcv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/mitcv/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/mitcv/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/rattid/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/rattid/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/rattid/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/rattid/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/rattid/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/rattid/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/rattid/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/rattid/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/pocketssh/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/pocketssh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/pocketssh/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/pocketssh/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/pocketssh/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/pocketssh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/pocketssh/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/pocketssh/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/truckspotting/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/truckspotting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/truckspotting/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/truckspotting/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/truckspotting/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/truckspotting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/truckspotting/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/truckspotting/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/lostandsound/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/lostandsound/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/lostandsound/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/lostandsound/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/lostandsound/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/lostandsound/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/lostandsound/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/lostandsound/"/>
+  </url>
+  <url>
+    <loc>https://qdigital.dk/ordstriben/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="da" href="https://qdigital.dk/ordstriben/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qdigital.dk/ordstriben/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qdigital.dk/ordstriben/"/>
   </url>
 </urlset>
