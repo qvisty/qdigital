@@ -53,3 +53,6 @@ Kortlæg eksisterende dokumenter og kontroller; vælg projektprofil og kritiske 
 
 ## 12. Samarbejdsprofil (tilvalgsmodul)
 [Human-AI Collaboration Protocol v1.1](HUMAN_AI_COLLABORATION.md) beskriver ejerens valgkort og trinkort, leverandøruafhængige fallbacks og Claude-adapteren. Modulet er et separat versionsstyret supplement til v2.0, aktiveret i Windows-piloten og forberedt i AI Project Starter. Det ændrer ikke øvrige projekters mandat eller tidligere versionslåste referencer.
+
+## 13. Engineering Gateway
+Start med [START_HERE.md](START_HERE.md). [ROUTER.md](ROUTER.md) vælger og kombinerer specialiserede arbejdsinstrukser i prompts/. Gateway v1.0 er fælles indgang, ikke en udvidelse af mandat eller automatisk opgradering af eksisterende projekter.
