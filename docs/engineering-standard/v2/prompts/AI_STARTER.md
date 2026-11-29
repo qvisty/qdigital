@@ -1,0 +1,2 @@
+# AI Project Starter
+Brug https://github.com/qvisty/ai-project-starter som praktisk startmekanisme. Kontrollér faktisk version på valgt ref, ikke antaget PR-status. Genbrug START_FROM_TEMPLATE eller REBOOT_FROM_EXISTING og eksisterende beslutningskort, skills, dokumenter, tests og sporbarhed. Hvis v2 ikke er inkluderet i den valgte template, anvend ADOPTION separat i målprojektet. Ingen ændring af starterens hovedgren eller gamle projekter uden mandat. Ingen ny repo hvis et egnet allerede findes.
