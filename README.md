@@ -87,15 +87,36 @@ Bloggen ligger på `/blog/` og `/blog/en/`. Truckspotting udgives på dansk og
 engelsk. Pocket SSH udgives på dansk, engelsk, tysk, fransk, spansk og
 brasiliansk portugisisk. De tidligere Truckspotting-adresser viderestiller.
 
-Log ind på `/blog/truckspotting/redaktion/` eller `/blog/pocketssh/redaktion/`
-med adgangskoden til Truckspottings katalogforslag. Her kan du forhåndsvise,
-redigere, udgive, afvise og trække artikler tilbage. Brug samme URL-navn
-til sprogversionerne af samme artikel. Brødteksten skrives som almindelig
-tekst med en tom linje mellem afsnit.
+### Redigér en artikel
 
-Artiklerne gemmes uden for `public_html` i mapperne `truckspotting-data/blog/`
-og `truckspotting-data/pocketssh-blog/`. Tag backup af begge `articles.json`.
-Hvert produkt har et dynamisk sitemap på `/blog/<produkt>/sitemap.xml`.
+1. Åbn [Truckspotting-redaktionen](https://qdigital.dk/blog/truckspotting/redaktion/)
+   eller [Pocket SSH-redaktionen](https://qdigital.dk/blog/pocketssh/redaktion/).
+   Log ind med samme adgangskode som til Truckspottings katalogforslag.
+2. Vælg artiklen og dens sprog i oversigten, eller tryk **Ny artikel**.
+   Brug samme URL-navn på tværs af sprogversioner. Skriv brødteksten som
+   almindelig tekst med en tom linje mellem afsnit.
+3. Brug **Forhåndsvis** til at se teksten. **Gem kladde** gemmer ændringerne
+   privat. **Udgiv** gør dem synlige med det samme, og **Træk tilbage**
+   fjerner den udgivne sprogversion fra bloggen. Vælg **Afvis kladde**
+   for en kladde, der skal springes over.
+
+### Sådan er CMS'et bygget
+
+Q Digitals CMS er specialbygget i PHP og kører på Simply.com. Det bruger JSON
+som indholdslager og har ingen afhængighed af Django, WordPress eller en
+separat database.
+
+- [Blog og sitemaps](blog/index.php) viser det udgivne indhold direkte på Simply.
+- [Redaktionen](blog/redaktion/index.php) gemmer kladder og udgivne versioner
+  uden et nyt build eller deployment.
+- [GitHub Actions](.github/workflows/truckspotting-seo.yml) kører
+  [Python-jobbet](scripts/truckspotting_seo.py), som bruger Search Console
+  og Claude og afleverer artikler gennem [bloggens API](blog/automation/index.php).
+
+De faktiske artikler ligger på Simply uden for `public_html` i
+`truckspotting-data/blog/articles.json` og
+`truckspotting-data/pocketssh-blog/articles.json`. Tag backup af begge filer
+på Simply. En kopi af repoet indeholder selve CMS-koden.
 
 ### Automatisk udgivelse
 
