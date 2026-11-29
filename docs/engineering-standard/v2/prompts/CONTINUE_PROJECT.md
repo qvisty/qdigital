@@ -1,0 +1,2 @@
+# Fortsæt projekt
+Læs lokale agentinstrukser, Living Brain og autoritative kilder. Kontrollér faktisk branch, status, PR og tests. Find næste relevante opgave og mandat. Brug eksisterende NEXT_TASK/FIX_BUG hvor relevant. Afgræns risiko, krav og accept; implementér, test og dokumentér efter adopteret version. Opdatér autoritativ kilde først og Living Brain ved ændret kontekst. Ingen implicit standardopgradering eller nye tilladelser.
