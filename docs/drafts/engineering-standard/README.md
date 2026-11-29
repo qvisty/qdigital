@@ -5,10 +5,10 @@
 > Draft date: 2026-11-29.
 
 ## 1. Formål
-Gør software mere pålidelig gennem verificerbare krav, teknisk håndhævelse og risikobaseret kvalitetssikring. Gælder som forslag for Android, Python/Django 5+, web, API'er og AI-agenter. Inspiration: Correct by Construction og hybrid AI; dette er en praktisk engineering-standard, ikke en påstand om formel verifikation.
+Gør software mere pålidelig gennem verificerbare krav, teknisk håndhævelse og risikobaseret kvalitetssikring. Standarden er produktagnostisk, platformsuafhængig, teknologiuafhængig og domæneuafhængig. Den gælder som forslag for software med eller uden AI: mobilapps, hjemmesider, SaaS, desktop, API'er, integrationer, automatisering og offentlige administrationssystemer, hos enkeltmandsvirksomheder, private virksomheder, kommuner og andre organisationer. De normative principper er uafhængige af programmeringssprog, framework og leverandør. Teknologier og projekter nævnt nedenfor er illustrative, aldrig obligatoriske. Inspiration: Correct by Construction og hybrid AI; dette er en praktisk engineering-standard, ikke en påstand om formel verifikation.
 
 ## 2. Principper
-1. AI må fortolke og foreslå; betroet kode validerer og håndhæver. Struktureret AI-output er stadig ubetragtet input, indtil valideret.
+1. AI må fortolke og foreslå; betroet kode validerer og håndhæver. Struktureret AI-output er stadig ikke-betroet input, indtil valideret.
 2. Gør ugyldige tilstande svære eller umulige gennem typer, databaseconstraints, transaktioner og eksplicitte tilstandsovergange.
 3. Definer kontrakter: input, output, fejl, sideeffekter og autorisation.
 4. Skriv reproducerende regressionstest før rettelse af kritiske fejl.
@@ -17,6 +17,7 @@ Gør software mere pålidelig gennem verificerbare krav, teknisk håndhævelse o
 7. Prioriter enkelhed; ingen regelmotor, ny tjeneste eller afhængighed uden dokumenteret behov.
 
 ## 3. Risikoniveauer
+Anvend standarden proportionalt: vurder konsekvenser for mennesker, rettigheder, økonomi, privatliv, sikkerhed, tilgængelighed og drift. En simpel app skal ikke pålægges kommunal governance; en kommunal løsning må omvendt ikke undlade relevante lov-, journaliserings-, tilgængeligheds- og sikkerhedskrav. Lokale krav dokumenteres i en projektprofil med anvendelige regler, ansvar, dataklassifikation, risici, evidens og godkendelseskompetence. Standarden erstatter ikke lovgivning, kontrakter eller fagligt skøn. Organisationens størrelse ændrer ikke behovet for kontrol af alvorlige risici.
 | Niveau | Eksempler | Foreslået kontrol |
 |---|---|---|
 | R1 | Visuel ændring, statisk indhold | Review, lint, smoke-test |
@@ -60,7 +61,10 @@ Før merge: relevant lint, typecheck, build, enheds- og integrationstest, negati
 Før release: krævede checks på beskyttet branch, menneskelig godkendelse for R3/R4, dokumenteret rollback/restore, relevante platforms- og privacykrav. CI er først håndhævende når branchbeskyttelse og rettigheder er konfigureret; en YAML-fil alene er ikke nok.
 Undtagelser: skriftlig ejer, begrundelse, risikovurdering, kompenserende kontrol og udløbsdato. Ingen agent kan godkende egne undtagelser.
 
-## 8. Projekteksempler
+## 8. Projekteksempler (ikke normative)
+- Enkeltmandsvirksomhed: fakturaer, idempotens ved betaling, korrekt momsgrundlag og sporbare rettelser; lokale regler og faglig kontrol.
+- Kommune: adskil deterministiske regler fra fagligt skøn, dokumenter kilde/version, adgang, begrundelse og menneskelig beslutningskompetence. Ingen automatisk afgørelse uden særskilt lovligheds- og risikovurdering.
+- Simpel hjemmeside: begræns til relevante krav om formularvalidering, sikkerhed, tilgængelighed og test; undgå overengineering.
 - Ordstriben: Recording → Stopping → Finalizing → Persisted → Transcribing → ResultSaved; fejltilstand bevarer data inden for godkendt retention. Streaming må gerne ske parallelt, men slutresultat må ikke markeres komplet før sidste buffer er håndteret. Test med kendt slutord, afbrydelse og retry. Dette garanterer ikke ASR-nøjagtighed.
 - Truckernav: ukendt eller forældet frihøjde må ikke mærkes sikker. Verificer data og afvis utilstrækkelig frihøjde. Ingen garanti for fysisk sikkerhed alene ud fra modellen.
 - SEO Autopilot: analyse tilladt inden for godkendt scope; køb, deployment og publicering kræver særskilt autorisation. Brug dry-run som default for ændrende handlinger.
