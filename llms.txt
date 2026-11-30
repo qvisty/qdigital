@@ -7,6 +7,10 @@
 - [Forside på dansk](https://qdigital.dk/): Oversigt over Q Digitals hjemmesider, systemer og Android apps.
 - [Forside på engelsk](https://qdigital.dk/en/): The same overview in English.
 
+## Open source
+
+- [QDES](https://qdigital.dk/qdes/): Åben standard for AI-assisteret softwareudvikling, startprompt, vejledning og inspirationskilder. [GitHub](https://github.com/qvisty/qdes/).
+
 ## Hjemmesider og systemer
 
 - [Censorfordeling](https://qdigital.dk/censorfordeling/): Fordeling af censorer mellem skoler.
