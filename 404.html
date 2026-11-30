@@ -3,27 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siden findes ikke | Q Digital</title>
+<title>404 – Vi er vist kørt forkert | Q Digital</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#007a53">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --bg:#F3FAF6; --fg:#14231D; --muted:#4B5F56; --accent:#007A53; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0E1A15; --fg:#E8F3ED; --muted:#A8BDB3; --accent:#3FBF8A; } }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:24px 16px; box-sizing:border-box; }
-  main { max-width:30rem; text-align:center; }
-  h1 { font-size:28px; margin:0 0 8px; }
-  p { color:var(--muted); margin:0 0 20px; }
-  a.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:10px 20px; border-radius:999px; }
-  .en { margin-top:28px; font-size:15px; }
-  .en a { color:var(--accent); }
+:root{color-scheme:light dark;--bg:#f3faf6;--surface:#fff;--fg:#14231d;--muted:#4b5f56;--accent:#007a53;--line:#c8e4d6;--mint:#b6efd8;--shadow:0 20px 65px #00402b12}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a15;--surface:#14261e;--fg:#e8f3ed;--muted:#a8bdb3;--accent:#6ed9ab;--line:#284d3c;--mint:#285a46;--shadow:0 20px 65px #0003}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 50% 35%,var(--surface),var(--bg) 75%);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,footer{width:min(100%,1040px);margin:auto;padding:20px 24px}
+.brand{font-size:1.45rem;font-weight:750;letter-spacing:-.04em;text-decoration:none;color:var(--fg)}.brand span{color:var(--accent)}
+main{width:min(100%,690px);margin:auto;text-align:center;padding:12px 24px 36px}
+.scene{display:block;width:min(100%,480px);height:auto;margin:0 auto 12px;overflow:visible}
+.scene text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.route{stroke-dasharray:7 10;animation:route 9s linear infinite}
+.rover{transform-origin:240px 167px;animation:rover 4s ease-in-out infinite}
+.beam{transform-origin:286px 129px;animation:scan 4s ease-in-out infinite}
+.signal{animation:signal 4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.signal:nth-child(2){animation-delay:.25s}.signal:nth-child(3){animation-delay:.5s}
+@keyframes route{to{stroke-dashoffset:-68}}
+@keyframes rover{0%,100%{transform:translateX(-12px) rotate(-2deg)}50%{transform:translateX(12px) rotate(2deg)}}
+@keyframes scan{0%,100%{transform:rotate(-10deg);opacity:.35}50%{transform:rotate(10deg);opacity:.75}}
+@keyframes signal{0%,100%{opacity:.3}50%{opacity:1}}
+.eyebrow{display:inline-block;color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 16px}
+p{color:var(--muted);margin:0 auto 16px;max-width:490px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#007a53;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700;box-shadow:var(--shadow);transition:transform .2s,background .2s}
+.btn:hover{background:#005c3e;transform:translateY(-2px)}
+.secondary{background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.secondary:hover{background:var(--bg)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.en{font-size:.9rem;margin-top:30px}.en a{color:var(--accent)}
+footer{font-size:.8rem;color:var(--muted);text-align:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:400px){main{padding-inline:16px}.actions{flex-direction:column}.btn{width:100%}}
 </style>
 </head>
 <body>
+<header><a class="brand" href="/" aria-label="Q Digital, forsiden"><span>Q</span> Digital</a></header>
 <main>
-  <h1>Siden findes ikke</h1>
-  <p>Adressen kan være skrevet forkert, eller siden er flyttet.</p>
-  <a class="btn" href="/">Til forsiden af Q Digital</a>
-  <p class="en">Page not found. <a href="/en/">Go to the English front page</a>.</p>
+<svg class="scene" viewBox="0 0 480 265" role="img" aria-labelledby="scene-title scene-desc">
+<title id="scene-title">En lille søgerobot på afveje</title>
+<desc id="scene-desc">En grøn robot leder efter den manglende side foran tallet 404.</desc>
+<ellipse cx="240" cy="222" rx="200" ry="20" fill="var(--line)" opacity=".45"/>
+<text x="240" y="137" text-anchor="middle" font-size="146" font-weight="800" letter-spacing="-9" fill="var(--line)">404</text>
+<path class="route" d="M37 216C90 186 129 246 185 218S290 200 338 218 405 227 448 198" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".5"/>
+<g transform="translate(380 159)"><path d="M0 48V0" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><rect x="-28" y="-16" width="57" height="30" rx="7" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">?</text></g>
+<g class="rover">
+<path class="beam" d="M286 129L367 106 367 159Z" fill="var(--mint)" opacity=".65"/>
+<rect x="178" y="181" width="116" height="35" rx="17" fill="#00402b"/>
+<g fill="#8fdcbc"><circle cx="196" cy="198" r="8"/><circle cx="236" cy="198" r="8"/><circle cx="276" cy="198" r="8"/></g>
+<rect x="191" y="137" width="89" height="52" rx="13" fill="#007a53" stroke="#005c3e" stroke-width="2"/>
+<rect x="209" y="101" width="77" height="46" rx="12" fill="#007a53" stroke="#005c3e" stroke-width="2"/>
+<rect x="219" y="110" width="58" height="28" rx="8" fill="#00402b"/>
+<g fill="#b6efd8"><circle cx="237" cy="124" r="5"/><circle cx="259" cy="124" r="5"/></g>
+<path d="M248 101V87" stroke="#007a53" stroke-width="4" stroke-linecap="round"/><circle cx="248" cy="83" r="6" fill="#8fdcbc"/>
+<circle cx="235" cy="161" r="11" fill="none" stroke="#b6efd8" stroke-width="4"/><path d="M242 168l7 7" stroke="#b6efd8" stroke-width="4" stroke-linecap="round"/>
+<g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path class="signal" d="M236 69q12-10 24 0"/><path class="signal" d="M228 59q20-17 40 0"/><path class="signal" d="M220 49q28-24 56 0"/></g>
+</g></svg>
+<span class="eyebrow">Fejl 404</span>
+<h1>Vi er vist kørt forkert.</h1>
+<p>Vi har sendt vores bedste digitale spejder ud, men den kunne heller ikke finde siden.</p>
+<p>Adressen kan være skrevet forkert, eller siden er flyttet. Heldigvis kender vi vejen hjem.</p>
+<div class="actions"><a class="btn" href="/"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Til forsiden</a><a class="btn secondary" href="/#produkter">Se vores produkter</a></div>
+<p class="en" lang="en">Our little digital scout couldn't find this page either. <a href="/en/">Back to the English front page.</a></p>
 </main>
+<footer>Q Digital · Selv digitale spejdere kan fare vild.</footer>
 </body>
 </html>
