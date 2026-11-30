@@ -59,6 +59,11 @@
           "id": "scania-143m",
           "name": "143M",
           "rarity": "LEGENDARY"
+        },
+        {
+          "id": "scania-164",
+          "name": "164",
+          "rarity": "EPIC"
         }
       ]
     },
