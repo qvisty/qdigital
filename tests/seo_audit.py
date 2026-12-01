@@ -80,6 +80,16 @@ def local_path(url):
         return None
     return path if path.is_file() else None
 
+def rewritten(url):
+    """True when an .htaccess with a RewriteRule in the path or a parent folder handles the URL, e.g. the blog."""
+    folder = (ROOT / unquote(urlsplit(url).path).lstrip("/")).resolve()
+    while folder.is_relative_to(ROOT) and folder != ROOT:
+        rules = folder / ".htaccess"
+        if rules.is_file() and "RewriteRule" in rules.read_text(encoding="utf-8", errors="ignore"):
+            return True
+        folder = folder.parent
+    return False
+
 def main():
     urls = [x.text.strip() for x in ET.parse(ROOT / "sitemap.xml").findall("s:url/s:loc", NS) if x.text]
     if not urls:
@@ -126,7 +136,7 @@ def main():
         for href in set(page.links):
             target = urlsplit(urljoin(url, href))
             if target.scheme in ("http", "https") and target.hostname in ("qdigital.dk", "www.qdigital.dk"):
-                if not local_path(target.geturl()):
+                if not local_path(target.geturl()) and not rewritten(target.geturl()):
                     warn(url, "Potential broken internal link: " + href)
     counts = ", ".join(f"{len(set(issues[level]))} {level}" for level in LEVELS)
     report = [f"Checked {len(urls)} sitemap URLs: {counts}."]
