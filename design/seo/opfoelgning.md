@@ -78,3 +78,4 @@ Rapport ved hvert tjek:
 |---|---|---|
 | 28. november 2026 | 🔴 sikkerhed, 🟢 teknisk SEO | Plan sat op. Safe Browsing status 3 fra 5. november. Wildcard DNS fundet. |
 | 28. november 2026 | 🟡 sikkerhed | Jesper slettede `*` i DNS kl. 01.03. Search Console viser Vildledende sider uden eksempler på adresser ("Ikke relevant"), altså hele domænet. Tekst til anmodning om gennemgang ligger i design/seo/anmodning-om-gennemgang.md. |
+| 1. december 2026 | 🟢 sikkerhed, 🟢 teknisk SEO | Safe Browsing siger nu status 1 (intet usikkert) for qdigital.dk og www. Wildcard er væk. Sitemap har 27 adresser, og blog har 6 egne sitemaps. seo_audit.py gav 7 falske fund for blogadresser bag RewriteRule, rettet. Mail 29. november: "Dublet uden kanonisk side valgt af brugeren". Alle adresser i alle sitemaps har nu egen canonical. Workflow "Q Digital Blog SEO" fejlede 30. november, fordi en artikel ikke bestod redaktionel kontrol (andet spor). |
