@@ -21,6 +21,7 @@ Kendte trinkort:
 | Lost & Sound BT, tidligere BT Finder (qvisty/bt-finder) | https://claude.ai/artifact/S7tZB8LLWJ6o4Gw1zJwHbu |
 | SaaS Pegasus online butik med dropshipping (qvisty/store, Etsy butik) | https://claude.ai/artifact/ADhtANeWxY4KiwMy9EvfFo |
 | Q Digital bogføring (qvisty/Dinero_MCP) | https://claude.ai/artifact/UAijpPcQn3pQhddnvcuGvd |
+| Censorfordeling (CF Guide: beskyt main hos GitHub) | https://claude.ai/artifact/QT6k6P46CqyFu9cKrTv1sh |
 
 ## Sådan får en session sit eget trinkort
 
