@@ -22,6 +22,7 @@ Kendte trinkort:
 | SaaS Pegasus online butik med dropshipping (qvisty/store, Etsy butik) | https://claude.ai/artifact/ADhtANeWxY4KiwMy9EvfFo |
 | Q Digital bogføring (qvisty/Dinero_MCP) | https://claude.ai/artifact/UAijpPcQn3pQhddnvcuGvd |
 | Censorfordeling (CF Guide: beskyt main hos GitHub) | https://claude.ai/artifact/QT6k6P46CqyFu9cKrTv1sh |
+| DBA MCP, salg på DBA fra mobilen (qvisty/dba-mcp) | https://claude.ai/artifact/4AcZMKuu5oGY91xPvxvo2U |
 
 ## Sådan får en session sit eget trinkort
 
