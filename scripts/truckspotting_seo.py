@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from datetime import datetime, timedelta
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -268,6 +269,13 @@ Verificerede produktfakta:
 """.strip(), prompt, schema, 9500 if len(languages) > 2 else 4500)
 
 
+def clean_slug(slug):
+    """Danish letters, capitals and accents are the model's usual slips. Fix them here instead of rejecting the article."""
+    slug = slug.lower().replace("æ", "ae").replace("ø", "oe").replace("å", "aa")
+    slug = unicodedata.normalize("NFKD", slug).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", slug).strip("-")
+
+
 def pair_problems(pair, inventory, languages):
     """Return why a pair is unusable. Messages hold only field names and sizes, so they are safe to log."""
     if not isinstance(pair, dict):
@@ -339,6 +347,8 @@ def create_pair(headers, model, categories, start, signals, inventory, product, 
         offset = 1 if attempt == ATTEMPTS else 0
         category = categories[(start + offset) % len(categories)]
         pair = generate_pair(headers, model, category, signals, inventory, product, problems)
+        if isinstance(pair.get("slug"), str):
+            pair["slug"] = clean_slug(pair["slug"])
         check = "indholdsvalideringen"
         problems = pair_problems(pair, inventory, product["languages"])
         if not problems and mode == "publish":

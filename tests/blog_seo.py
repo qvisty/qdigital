@@ -51,7 +51,19 @@ class Checks(unittest.TestCase):
                 self.assertEqual(seo.review_problems({}, "", pair(), INVENTORY, PRODUCT) == [], approved)
 
 
+    def test_slug_is_cleaned(self):
+        for raw, clean in {"TOPAS-og-Prøver": "topas-og-proever", "næste_år ": "naeste-aar",
+                           "idé--liste/": "ide-liste", "ny-artikel": "ny-artikel", "???": ""}.items():
+            with self.subTest(raw):
+                self.assertEqual(seo.clean_slug(raw), clean)
+
+
 class Retries(unittest.TestCase):
+    def test_danish_slug_does_not_cost_an_attempt(self):
+        result, writes = self.create([pair(slug="TOPAS-prøver"), {"approved": True, "issues": []}])
+        self.assertEqual(result[1]["slug"], "topas-proever")
+        self.assertEqual(len(writes), 1)
+
     def create(self, answers):
         with patch.object(seo, "claude_tool", side_effect=answers) as claude, patch("builtins.print"):
             try:
