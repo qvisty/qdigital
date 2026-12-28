@@ -1,0 +1,39 @@
+# Trækker én artikel på bloggen tilbage på alle sprog. Kladden bliver liggende i redaktionen.
+name: Træk blogartikel tilbage
+
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: Produkt
+        required: true
+        type: choice
+        options: [truckspotting, pocketssh, nemregner, crowns, censorfordeling, ordstriben]
+      slug:
+        description: Artiklens navn i webadressen
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qdigital-blog-seo
+  cancel-in-progress: false
+
+jobs:
+  unpublish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Træk artiklen tilbage
+        env:
+          BLOG_TOKEN: ${{ secrets.TRUCKSPOTTING_BLOG_TOKEN }}
+          BLOG_PRODUCT: ${{ inputs.product }}
+          BLOG_SLUG: ${{ inputs.slug }}
+        run: python scripts/blog_unpublish.py
