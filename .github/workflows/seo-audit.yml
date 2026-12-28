@@ -23,3 +23,5 @@ jobs:
           python-version: '3.12'
       - name: Check sitemap and HTML
         run: python tests/seo_audit.py
+      - name: Test the blog writer
+        run: python tests/blog_seo.py
