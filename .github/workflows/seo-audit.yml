@@ -25,3 +25,5 @@ jobs:
         run: python tests/seo_audit.py
       - name: Test the blog writer
         run: python tests/blog_seo.py
+      - name: Test withdrawing a blog article
+        run: bash tests/blog-unpublish.sh

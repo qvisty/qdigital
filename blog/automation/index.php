@@ -109,6 +109,26 @@ if (($request['action'] ?? '') === 'promote') {
     }
     automation_reply(200, ['mode' => $mode, 'slug' => $slug]);
 }
+if (($request['action'] ?? '') === 'unpublish') {
+    // Hide every language. The drafts stay, so an editor can correct and publish them again.
+    $languages = [];
+    $saved = blog_update(function (array $articles) use ($slug, &$languages): ?array {
+        foreach ($articles[$slug] ?? [] as $lang => $entry) {
+            if (isset($entry['published'])) {
+                unset($entry['published']);
+                $entry['published_once'] = true;
+                $entry['revision'] = bin2hex(random_bytes(16));
+                $articles[$slug][$lang] = $entry;
+                $languages[] = $lang;
+            }
+        }
+        return $languages ? $articles : null;
+    });
+    if (!$saved) {
+        automation_reply(404, ['error' => 'No published article with this slug']);
+    }
+    automation_reply(200, ['slug' => $slug, 'languages' => $languages]);
+}
 $versions = $request['versions'] ?? null;
 if (!is_array($versions) || count($versions) !== count(BLOG_LANGUAGES)) {
     automation_reply(400, ['error' => 'Invalid language versions']);
