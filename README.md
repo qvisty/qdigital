@@ -22,6 +22,24 @@ QDEP kvalificerer den offentlige QDES med Q Digitals egne værktøjer og præfer
 
 [QDEP-profil](docs/qdep/README.md) · [Offentlig QDES Gateway](https://github.com/qvisty/qdes/blob/main/START_HERE.md) · [AI Project Starter](https://github.com/qvisty/ai-project-starter) (privat)
 
+### Trinkort i et nyt repo
+
+**[Åbn vejledningen til trinkort](docs/qdep/TRINKORT.md)**
+
+Bruger projektet allerede QDEP, følger trinkort med. Ellers kopiér denne prompt til en session i det nye repo:
+
+```text
+Jeg vil anvende trinkort.
+
+Læs https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/TRINKORT.md
+
+Lav dit eget trinkort til dette repo efter den.
+```
+
+Kilden til kortene ligger i [design/trin-for-trin](design/trin-for-trin).
+
+## Hjemmesiden
+
 Firmaets hjemmeside på https://qdigital.dk/ med engelsk version på /en/.
 
 Siden er ren HTML og CSS uden byggetrin. Den udgives kun til Simply. GitHub Pages er slået fra.
