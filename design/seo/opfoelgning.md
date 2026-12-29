@@ -1,6 +1,6 @@
 # SEO opfølgning for qdigital.dk
 
-Mappen `design/` udgives ikke på qdigital.dk. Sessionen "qdigital.dk hjemmeside, udgiver til Simply" fører filen.
+Mappen `design/` udgives ikke på qdigital.dk. Tråden "Følg SEO på qdigital.dk ugentligt" i projektet Q Digital fører filen fra 29. december 2026. Før var det "QD hjemmeside, udgiver til Simply".
 
 Budget: 0 kr. i ekstra drift. SEO Autopilot (qvisty/seo-autopilot) er et andet spor og bygges ikke her.
 
@@ -8,7 +8,7 @@ Budget: 0 kr. i ekstra drift. SEO Autopilot (qvisty/seo-autopilot) er et andet s
 
 | Emne | Hvordan | Selv eller Jesper |
 |---|---|---|
-| Safe Browsing | `transparencyreport.google.com/transparencyreport/api/v3/safebrowsing/status?site=qdigital.dk`. Andet tal i svaret: 1 er rent, 3 er "nogle sider er usikre". Femte felt true betyder social engineering. | Selv |
+| Safe Browsing | `transparencyreport.google.com/transparencyreport/api/v3/safebrowsing/status?site=qdigital.dk`. Andet tal i svaret: 1 er rent, 3 er "nogle sider er usikre". Femte felt true betyder social engineering. Svarer Google med en omdirigering til "sorry", er det en midlertidig spærring af mange kald. Prøv igen lidt senere, og skriv ikke målt, hvis svaret udebliver. | Selv |
 | Search Console mails | Gmail: `from:sc-noreply@google.com qdigital` | Selv |
 | SEO analyse og udgivelse | GitHub Actions, workflows "SEO audit" og "Udgiv til Simply" | Selv |
 | Sitemap, canonical, beskrivelser, links | `python3 tests/seo_audit.py` | Selv |
@@ -60,7 +60,7 @@ Næste skridt:
 
 ## Plan
 
-Fast tjek hver tirsdag formiddag (scheduled task i sessionen). Første gang 1. december 2026. Ekstra fokus omkring 12. december (validering) og 29. december (første samlede måling).
+Fast tjek hver tirsdag formiddag (kl. 9.41, planlagt opgave i tråden "Følg SEO på qdigital.dk ugentligt", miljøet Q Digital). Første gang 1. december 2026. Ekstra fokus omkring 12. december (validering) og 29. december (første samlede måling).
 
 Rapport ved hvert tjek:
 
@@ -84,3 +84,4 @@ Rapport ved hvert tjek:
 | 15. december 2026 | 🟢 sikkerhed, 🟢 teknisk SEO | Safe Browsing status 1. 27 adresser, 0 fund. Alle udgivelser grønne. Ingen nye mails fra Search Console om qdigital.dk (en mail om 40 klik gjaldt nemregner.dk). 1796 forespørgsler, kun 298 blokeret. Én 502 på sitemap.xml til bingbot 14. december kl. 02.05, svarer 200 nu. Blog workflow fejlede igen (tredje søndag i træk, andet spor). |
 | 22. december 2026 | 🟢 teknisk SEO, 🟡 sikkerhed ikke målt | Safe Browsing svarede ikke for qdigital.dk denne gang, www.qdigital.dk har status 1. 27 adresser, 0 fund. Ingen nye ændringer på main. Ingen nye mails fra Search Console. 2386 forespørgsler, 686 blokeret, én 502. Blog workflow fejlede igen (fjerde søndag i træk). |
 | 29. december 2026 | 🟢 teknisk SEO, 🟡 sikkerhed og trafik ikke målt | Første samlede måling venter på skærmbilleder fra Search Console (trinkort lagt ind). Safe Browsing og qdigital.dk kunne ikke hentes, fordi miljøets netværk blokerer dem. 27 adresser, 0 fund lokalt. Alle udgivelser og SEO analyser siden 22. december grønne. Ingen nye mails fra Search Console. 6387 forespørgsler, 2721 blokeret, ingen 5xx. Googlebot hentede 154 gange uden blokering eller fejl. Blog workflow fejlede 28. december kl. 17.55 UTC og gik igennem kl. 18.42 UTC efter rettelse. |
+| 29. december 2026, supplement | 🟢 sikkerhed for qdigital.dk, 🟢 siden live | Målt fra miljøet Q Digital, som har netadgang. Safe Browsing status 1 for qdigital.dk. www.qdigital.dk ikke målt, fordi Google afviste kaldene. Alle 110 adresser i de 7 sitemaps svarer 200 med egen canonical, titel og beskrivelse og uden noindex. Median svartid 0,42 sek., langsomste 0,95. http og www sender videre til https://qdigital.dk/ med 301, og ukendte adresser giver 404. Trafik venter stadig på skærmbilleder fra Search Console. Den ugentlige opgave er flyttet til ny tråd. |
