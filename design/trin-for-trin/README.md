@@ -24,6 +24,7 @@ Kendte trinkort:
 | Censorfordeling (CF Guide: beskyt main hos GitHub) | https://claude.ai/artifact/QT6k6P46CqyFu9cKrTv1sh |
 | Off the Front (qvisty/Racingclone) | https://claude.ai/artifact/EuRg2fsgmAfoQCpShquRps |
 | DBA MCP, salg på DBA fra mobilen (qvisty/dba-mcp) | https://claude.ai/artifact/4AcZMKuu5oGY91xPvxvo2U |
+| Intent Based Leadership (qvisty/IBL) | https://claude.ai/artifact/78rmn7MEmMXhgEzbPD7gmx |
 
 ## Sådan får en session sit eget trinkort
 
