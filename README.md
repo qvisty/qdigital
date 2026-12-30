@@ -38,6 +38,20 @@ Lav dit eget trinkort til dette repo efter den.
 
 Kilden til kortene ligger i [design/trin-for-trin](design/trin-for-trin).
 
+### Serverens Chrome browser
+
+**[Åbn vejledningen til serverens browser](docs/qdep/SERVERBROWSER.md)**
+
+Bruger projektet allerede QDEP, følger den med. Ellers kopiér denne prompt til sessionen:
+
+```text
+Brug min faste Chrome browser på min hjemmeserver til denne opgave.
+
+Læs og følg https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/SERVERBROWSER.md
+
+Opgaven: [skriv her, hvad der skal gøres]
+```
+
 ## Hjemmesiden
 
 Firmaets hjemmeside på https://qdigital.dk/ med engelsk version på /en/.
