@@ -46,6 +46,22 @@ Opgaven: [skriv her, hvad der skal gøres]
 
 Har sessionen ikke skillen, så bed den læse [vejledningen til serverens browser](docs/qdep/SERVERBROWSER.md).
 
+### Alle tre på én gang
+
+Kopiér denne prompt til en session, når du vil have QDEP, trinkort og serverbrowser med:
+
+```text
+Jeg vil anvende QDEP.
+
+Læs https://github.com/qvisty/qdigital/blob/main/docs/qdep/START_HERE.md
+
+Brug skillen trinkort, når jeg selv skal udføre praktiske trin.
+
+Brug skillen serverbrowser, når noget skal gøres på en hjemmeside i min browser.
+
+Opgaven: [skriv her, hvad der skal gøres]
+```
+
 ## Hjemmesiden
 
 Firmaets hjemmeside på https://qdigital.dk/ med engelsk version på /en/.
