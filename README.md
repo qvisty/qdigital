@@ -22,39 +22,45 @@ QDEP kvalificerer den offentlige QDES med Q Digitals egne værktøjer og præfer
 
 [QDEP-profil](docs/qdep/README.md) · [Offentlig QDES Gateway](https://github.com/qvisty/qdes/blob/main/START_HERE.md) · [AI Project Starter](https://github.com/qvisty/ai-project-starter) (privat)
 
-### Trinkort i et nyt repo
+### Trinkort
 
-**[Åbn vejledningen til trinkort](docs/qdep/TRINKORT.md)**
-
-Bruger projektet allerede QDEP, følger trinkort med. Ellers kopiér denne prompt til en session i det nye repo:
+Kopiér denne prompt til en session:
 
 ```text
-Jeg vil anvende trinkort.
+Brug skillen trinkort.
 
-Læs https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/TRINKORT.md
-
-Lav dit eget trinkort til dette repo efter den.
+Opgaven: [skriv her, hvad jeg skal guides igennem]
 ```
 
-Har sessionen skillen `trinkort`, er det nok at skrive `Brug skillen trinkort.` og opgaven.
-
-Kilden til kortene ligger i [design/trin-for-trin](design/trin-for-trin).
+Har sessionen ikke skillen, fx i Codex, så bed den læse [vejledningen til trinkort](docs/qdep/TRINKORT.md). Kilden til kortene ligger i [design/trin-for-trin](design/trin-for-trin).
 
 ### Serverens Chrome browser
 
-**[Åbn vejledningen til serverens browser](docs/qdep/SERVERBROWSER.md)**
-
-Bruger projektet allerede QDEP, følger den med. Ellers kopiér denne prompt til sessionen:
+Kopiér denne prompt til en session:
 
 ```text
-Brug min faste Chrome browser på min hjemmeserver til denne opgave.
-
-Læs og følg https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/SERVERBROWSER.md
+Brug skillen serverbrowser.
 
 Opgaven: [skriv her, hvad der skal gøres]
 ```
 
-Har sessionen skillen `serverbrowser`, er det nok at skrive `Brug skillen serverbrowser.` og opgaven.
+Har sessionen ikke skillen, så bed den læse [vejledningen til serverens browser](docs/qdep/SERVERBROWSER.md).
+
+### Alle tre på én gang
+
+Kopiér denne prompt til en session, når du vil have QDEP, trinkort og serverbrowser med:
+
+```text
+Jeg vil anvende QDEP.
+
+Læs https://github.com/qvisty/qdigital/blob/main/docs/qdep/START_HERE.md
+
+Brug skillen trinkort, når jeg selv skal udføre praktiske trin.
+
+Brug skillen serverbrowser, når noget skal gøres på en hjemmeside i min browser.
+
+Opgaven: [skriv her, hvad der skal gøres]
+```
 
 ## Hjemmesiden
 
