@@ -1,4 +1,6 @@
 # QDEP versionshistorik
+## 1.2.1
+TRINKORT.md og SERVERBROWSER.md henviser nu til skills på ejerens Claude konto med en kort prompt. Vejledningerne bliver liggende og er fortsat kilden. Reglerne er uændrede.
 ## 1.2.0
 Nyt: SERVERBROWSER.md. Opgaver i ejerens browser udføres i den faste Chrome browser på hjemmeserveren, med regler for faner, login, adgangskoder og godkendelse. QDES er uændret. Projekter med en låst version opgraderer kun efter ejerens godkendelse.
 ## 1.1.0
