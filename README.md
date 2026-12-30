@@ -36,6 +36,8 @@ Læs https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/TRINKORT.m
 Lav dit eget trinkort til dette repo efter den.
 ```
 
+Har sessionen skillen `trinkort`, er det nok at skrive `Brug skillen trinkort.` og opgaven.
+
 Kilden til kortene ligger i [design/trin-for-trin](design/trin-for-trin).
 
 ### Serverens Chrome browser
@@ -51,6 +53,8 @@ Læs og følg https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/S
 
 Opgaven: [skriv her, hvad der skal gøres]
 ```
+
+Har sessionen skillen `serverbrowser`, er det nok at skrive `Brug skillen serverbrowser.` og opgaven.
 
 ## Hjemmesiden
 

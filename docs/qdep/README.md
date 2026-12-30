@@ -1,4 +1,4 @@
-# QDEP — Q Digital Engineering Profile v1.2.0
+# QDEP — Q Digital Engineering Profile v1.2.1
 QDEP er Q Digitals personlige udviklingsprofil oven på den offentlige [QDES](https://github.com/qvisty/qdes). Den supplerer standarden, erstatter den ikke. Ingen hemmeligheder eller fortrolige projektoplysninger her: dette repository er offentligt. Private detaljer og licensopsætning findes i ejerens private AI Project Starter og lokale miljø.
 **QDEX** er samlebetegnelsen for QDES og QDEP.
 
@@ -12,4 +12,4 @@ Læs [START_HERE.md](START_HERE.md). Profilen vælges eksplicit af ejeren. Andre
 - Genbrug eksisterende Living Brain, erfaringsopsamling og projektdokumenter. Ingen dobbeltregistrering. Generelle erfaringer kan foreslås til QDES efter review uden fortrolige detaljer; private erfaringer forbliver i private repos.
 - Ingen nye udgifter, deployment, publicering, kontohandlinger eller udvidelse af mandat alene ved adoption. Projektspecifikke godkendelser gælder. Ingen implicit ændring af eksisterende projekters versionslåste standard.
 ## Kompatibilitet
-QDES v2.0.0, referencecommit e2cd760877b0f3cc7be58ce3b42cc585fa08a5f4. QDEP v1.2.0. Pin faktiske revisioner ved adoption; opgrader efter godkendelse. Historisk grundlag bevares under docs/engineering-standard/v2. Det gamle grundlag er ikke længere den anbefalede fælles indgang.
+QDES v2.0.0, referencecommit e2cd760877b0f3cc7be58ce3b42cc585fa08a5f4. QDEP v1.2.1. Pin faktiske revisioner ved adoption; opgrader efter godkendelse. Historisk grundlag bevares under docs/engineering-standard/v2. Det gamle grundlag er ikke længere den anbefalede fælles indgang.

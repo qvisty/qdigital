@@ -22,7 +22,17 @@ Denne vejledning er en fast del af QDEP. Den hører ikke til QDES. Har et projek
 
 Adressen på browserens side står ikke her, fordi dette repository er offentligt. Den står i mit private repo qvisty/Dinero_MCP i `playbook/serverbrowser.md`. Har du adgang til det, så giv mig linket, når jeg skal logge ind. Ellers bed mig åbne siden selv.
 
-## Tekst til en session uden QDEP
+## Skill: serverbrowser
+
+Ejeren har skillen `serverbrowser` på sin Claude konto. Den rummer de vigtigste regler og henter resten her. Denne fil er kilden. Ret reglerne her først. Kopiér denne prompt til en session:
+
+```text
+Brug skillen serverbrowser.
+
+Opgaven: [skriv her, hvad der skal gøres]
+```
+
+## Tekst til en session uden QDEP og uden skillen
 
 ```text
 Brug min faste Chrome browser på min hjemmeserver til denne opgave.

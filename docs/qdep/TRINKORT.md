@@ -79,3 +79,15 @@ Brug værktøjet `ArtifactData` med adressen på dit trinkort. Hent det med Tool
 ## Hvis siden skal ændres
 
 Kilden ligger i qvisty/qdigital `design/trin-for-trin/trin-for-trin.html`. Forbedringer laves dér, så alle sessioner kan hente dem. Udgiv derefter din egen kopi igen til din egen adresse med `Artifact` og `url`.
+
+## Skill: trinkort
+
+Ejeren har skillen `trinkort` på sin Claude konto. Den rummer de vigtigste regler og henter resten her. Denne fil er kilden. Ret reglerne her først. Kopiér denne prompt til en session:
+
+```text
+Brug skillen trinkort.
+
+Opgaven: [skriv her, hvad jeg skal guides igennem]
+```
+
+Har sessionen ikke skillen, fx i Codex, så bed den læse denne fil.
