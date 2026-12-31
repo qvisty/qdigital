@@ -1,4 +1,4 @@
-/* Coast to Coast. Farverne er spillets egne: ørken ved solnedgang, asfalt, bilens røde og målets gyldne. */
+/* Dented Glory. Farverne er spillets egne: ørken ved solnedgang, asfalt, bilens røde og målets gyldne. */
 @font-face { font-family: Heavy; src: url(archivoblack.woff2) format("woff2"); font-display: swap; }
 :root { --bg: #171029; --panel: #221939; --text: #fff8ea; --muted: #c9bfd9; --red: #e2332a; --gold: #ffc93c; --line: #ffffff24; }
 * { box-sizing: border-box; }
