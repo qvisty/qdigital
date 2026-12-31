@@ -24,42 +24,254 @@ QDEP kvalificerer den offentlige QDES med Q Digitals egne værktøjer og præfer
 
 ### Trinkort
 
-Kopiér denne prompt til en session:
+Kopiér hele teksten til en session. Den virker også uden skillen:
 
 ```text
-Brug skillen trinkort.
+Brug trinkort til denne
+opgave. Har du skillen
+trinkort, så brug den.
 
-Opgaven: [skriv her, hvad jeg skal guides igennem]
+Hvornår: når jeg selv skal
+udføre praktiske trin i en
+brugerflade. Ikke til svar,
+valg eller arbejde, du selv
+kan udføre.
+
+Trinkort er en side med
+store kort, som jeg swiper
+igennem. Hvert kort har én
+handling. Siden er et
+artefakt på claude.ai.
+
+Læs hele vejledningen først.
+Der står, hvordan siden
+udgives, og hvilket format
+kortene har:
+https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/TRINKORT.md
+
+Kilden til siden:
+https://raw.githubusercontent.com/qvisty/qdigital/main/design/trin-for-trin/trin-for-trin.html
+
+Regler:
+1. Har sessionen et
+   trinkort, så genbrug det.
+   Ellers lav dit eget.
+2. Er en vejledning i gang,
+   så spørg mig, før du
+   erstatter den.
+3. Ét kort er én handling.
+   Hellere ti korte kort end
+   tre lange.
+4. Brug skærmens egne ord.
+   Gæt aldrig på navne på
+   knapper.
+5. Første kort åbner den
+   rigtige side. Giv et
+   direkte link, hver gang
+   jeg skal åbne eller hente
+   noget.
+6. Tekst, jeg skal kopiere,
+   får en kopiér knap.
+7. Skriv aldrig
+   adgangskoder, koder,
+   nøgler eller følsomme
+   data på et kort.
+8. Sidste kort tjekker, at
+   det lykkedes.
+9. Send mig linket, når
+   kortene er klar. Ryd op,
+   når jeg er færdig.
+10. Kan du ikke lave
+    trinkort, så giv mig ét
+    trin ad gangen i
+    chatten.
+11. Skriv kort på dansk uden
+    tankestreger.
+
+Opgaven: [skriv her]
 ```
 
-Har sessionen ikke skillen, fx i Codex, så bed den læse [vejledningen til trinkort](docs/qdep/TRINKORT.md). Kilden til kortene ligger i [design/trin-for-trin](design/trin-for-trin).
+Kilden er [vejledningen til trinkort](docs/qdep/TRINKORT.md). Ret reglerne dér først. Kortene ligger i [design/trin-for-trin](design/trin-for-trin).
 
 ### Serverens Chrome browser
 
-Kopiér denne prompt til en session:
+Kopiér hele teksten til en session. Den virker også uden skillen:
 
 ```text
-Brug skillen serverbrowser.
+Brug min faste Chrome
+browser på min hjemmeserver
+til denne opgave. Har du
+skillen serverbrowser, så
+brug den.
 
-Opgaven: [skriv her, hvad der skal gøres]
+Sådan finder du den:
+1. Brug værktøjerne til
+   Claude in Chrome.
+2. Hent listen over
+   forbundne browsere.
+3. Vælg den med platformen
+   Linux. Det er mit faste
+   valg, så spørg ikke.
+4. Brug ikke min bærbare,
+   som står med Windows.
+5. Kan du ikke se Linux
+   browseren, er der flere,
+   eller mangler du
+   værktøjerne, så stop og
+   sig det til mig.
+
+Regler:
+1. Arbejd i en ny fane, og
+   luk den, når du er
+   færdig. Rør ikke andre
+   faner.
+2. Kræver en side login,
+   kode på SMS eller
+   CAPTCHA, så stop og bed
+   mig om at gøre det selv
+   på browserens egen side
+   (kræver Tailscale).
+   Fortsæt, når jeg skriver,
+   at det er gjort.
+3. Bed mig aldrig om at
+   skrive adgangskoder i
+   chatten.
+4. Spørg mig, før du køber,
+   sender, sletter eller
+   offentliggør noget.
+5. Browseren kan ikke åbne
+   mine egne sider på
+   hjemmeserveren eller mit
+   hjemmenet.
+
+Opgaven: [skriv her]
 ```
 
-Har sessionen ikke skillen, så bed den læse [vejledningen til serverens browser](docs/qdep/SERVERBROWSER.md).
+Kilden er [vejledningen til serverens browser](docs/qdep/SERVERBROWSER.md). Ret reglerne dér først.
 
 ### Alle tre på én gang
 
-Kopiér denne prompt til en session, når du vil have QDEP, trinkort og serverbrowser med:
+Kopiér hele teksten, når du vil have QDEP, trinkort og serverbrowser med:
 
 ```text
 Jeg vil anvende QDEP.
 
-Læs https://github.com/qvisty/qdigital/blob/main/docs/qdep/START_HERE.md
+Læs
+https://github.com/qvisty/qdigital/blob/main/docs/qdep/START_HERE.md
 
-Brug skillen trinkort, når jeg selv skal udføre praktiske trin.
+DEL 1: TRINKORT
+Har du skillen trinkort, så
+brug den.
 
-Brug skillen serverbrowser, når noget skal gøres på en hjemmeside i min browser.
+Hvornår: når jeg selv skal
+udføre praktiske trin i en
+brugerflade. Ikke til svar,
+valg eller arbejde, du selv
+kan udføre.
 
-Opgaven: [skriv her, hvad der skal gøres]
+Trinkort er en side med
+store kort, som jeg swiper
+igennem. Hvert kort har én
+handling. Siden er et
+artefakt på claude.ai.
+
+Læs hele vejledningen først.
+Der står, hvordan siden
+udgives, og hvilket format
+kortene har:
+https://raw.githubusercontent.com/qvisty/qdigital/main/docs/qdep/TRINKORT.md
+
+Kilden til siden:
+https://raw.githubusercontent.com/qvisty/qdigital/main/design/trin-for-trin/trin-for-trin.html
+
+Regler:
+1. Har sessionen et
+   trinkort, så genbrug det.
+   Ellers lav dit eget.
+2. Er en vejledning i gang,
+   så spørg mig, før du
+   erstatter den.
+3. Ét kort er én handling.
+   Hellere ti korte kort end
+   tre lange.
+4. Brug skærmens egne ord.
+   Gæt aldrig på navne på
+   knapper.
+5. Første kort åbner den
+   rigtige side. Giv et
+   direkte link, hver gang
+   jeg skal åbne eller hente
+   noget.
+6. Tekst, jeg skal kopiere,
+   får en kopiér knap.
+7. Skriv aldrig
+   adgangskoder, koder,
+   nøgler eller følsomme
+   data på et kort.
+8. Sidste kort tjekker, at
+   det lykkedes.
+9. Send mig linket, når
+   kortene er klar. Ryd op,
+   når jeg er færdig.
+10. Kan du ikke lave
+    trinkort, så giv mig ét
+    trin ad gangen i
+    chatten.
+11. Skriv kort på dansk uden
+    tankestreger.
+
+DEL 2: SERVERENS BROWSER
+Brug min faste Chrome
+browser på min hjemmeserver,
+når noget skal gøres på en
+hjemmeside i min browser.
+Brug den ikke, når en
+connector, et API eller
+websøgning er nok. Har du
+skillen serverbrowser, så
+brug den.
+
+Sådan finder du den:
+1. Brug værktøjerne til
+   Claude in Chrome.
+2. Hent listen over
+   forbundne browsere.
+3. Vælg den med platformen
+   Linux. Det er mit faste
+   valg, så spørg ikke.
+4. Brug ikke min bærbare,
+   som står med Windows.
+5. Kan du ikke se Linux
+   browseren, er der flere,
+   eller mangler du
+   værktøjerne, så stop og
+   sig det til mig.
+
+Regler:
+1. Arbejd i en ny fane, og
+   luk den, når du er
+   færdig. Rør ikke andre
+   faner.
+2. Kræver en side login,
+   kode på SMS eller
+   CAPTCHA, så stop og bed
+   mig om at gøre det selv
+   på browserens egen side
+   (kræver Tailscale).
+   Fortsæt, når jeg skriver,
+   at det er gjort.
+3. Bed mig aldrig om at
+   skrive adgangskoder i
+   chatten.
+4. Spørg mig, før du køber,
+   sender, sletter eller
+   offentliggør noget.
+5. Browseren kan ikke åbne
+   mine egne sider på
+   hjemmeserveren eller mit
+   hjemmenet.
+
+Opgaven: [skriv her]
 ```
 
 ## Hjemmesiden
